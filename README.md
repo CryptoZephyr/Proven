@@ -2,7 +2,7 @@
 
 Live preview: https://proven-rust.vercel.app (a sample notice, rendered from the same template)
 
-**A Hyper Elements template that refuses invented numbers.** Any writer, human or AI agent, fills in the words of a token migration notice. Every ratio, contract address and migrated total comes from a verified fact, and the template refuses anything typed by hand.
+**Facts are read from Ethereum, not typed.** Proven renders a sample token migration notice as an email, a page, a PDF record and a share card. The ratio, the contract addresses and the migrated total come from a verified read of the chain. The urgency wording fake migration sites use is refused.
 
 ![Share card rendered from the template](docs/migration-card.png)
 
@@ -19,7 +19,7 @@ One set of verified facts renders four outputs with the same theme:
 | PDF record of the facts | `Document` | Exchanges, wallets and partners that republish the notice |
 | Share card | `Canvas` | X, Discord, Telegram |
 
-The guardrails are the point:
+The chain read is the point. The guardrails keep a writer from overriding it:
 
 - **Numbers come from facts only.** Prose fields refuse digits in any script, percent signs, number words, dates, weekdays, months and urgency wording. A refusal names what was found, for example `body: refused, it contains digit "5".`
 - **Facts are a closed list.** A fact that is not in the verified list is refused.
@@ -45,6 +45,8 @@ The snapshot is not live. The page does not re-read the chain.
 
 Migrations are copied. In Polygon's MATIC to POL migration, imToken, CoinJar and KuCoin each published their own notices or guides restating the project's facts. Fake migration sites copy those notices too, and Polygon warns that sending MATIC directly to the contract address loses the funds. Full sourcing is in `docs/EVIDENCE.md`.
 
+Other template entries refuse bad prose written against fictional data. Proven's difference is the Ethereum read, the refusal of the urgency phrases those fake sites use, and a locked warning beside every address.
+
 ## Run it
 
 Tested on Node.js 26.12.1.
@@ -52,7 +54,7 @@ Tested on Node.js 26.12.1.
 ```bash
 npm install
 npm run facts         # re-read the facts from Ethereum and compare with the snapshot
-npm test              # 43 tests: every Gate A case, the outputs, readable refusals, address warnings
+npm test              # 45 tests: every Gate A case, the outputs, readable refusals, address warnings
 npm run demo          # scripted demo: brief, refused draft, fixed draft, render -> out/demo/migration-email.html (drafts are hand-written, not from a model)
 npm run previews      # the demo email as Outlook, Gmail and Apple Mail draw it -> out/clients/
 npx hyper-elements check designs/migration-email.mjs designs/migration-page.mjs designs/migration-pdf.mjs designs/migration-card.mjs
