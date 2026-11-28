@@ -1,0 +1,13 @@
+Proven
+
+MIGRATE YOUR MATIC TO POL
+
+Holders can migrate MATIC to POL through the migration contract. Anyone can migrate at any time they choose.
+
+Sample notice: Polygon's past MATIC to POL migration, shown as a template example. Not a notice for a live migration.
+
+Ratio: 1 MATIC = 1 POL
+
+Migrated so far: 9,638,122,032 MATIC held by the contract, as of block 26516497
+
+Official page: https://portal.polygon.technology/pol-upgrade
