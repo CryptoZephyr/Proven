@@ -28,4 +28,4 @@ fact:
 passes all checks
 
 == 4. Render
-wrote out/demo/migration-email.html (5227 bytes), 1 render notes
+wrote out/demo/migration-email.html (5253 bytes), 1 render notes
