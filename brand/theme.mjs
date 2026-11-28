@@ -19,3 +19,10 @@ export const proven = defineTheme({
     Button: { borderRadius: 8, hover: { backgroundColor: "#374151" } },
   },
 });
+
+// Brand facts that links and templates may use. Links may only point to these domains.
+export const brand = {
+  name: "Proven",
+  domains: ["proven-rust.vercel.app"],
+  theme: proven,
+};
