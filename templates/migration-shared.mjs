@@ -25,7 +25,7 @@ export function factRows(names) {
   return names.map((name) => {
     const value = FACTS.facts[name];
     const label = labels[name];
-    if (name === "officialPage") return h(Text, { key: name }, `${label}: `, h(Link, { href: value }, value));
+    if (name === "officialPage") return h(Text, { key: name }, `${label}:\u00A0`, h(Link, { href: value }, value));
     if (ADDRESS.test(value)) {
       return h(Text, { key: name },
         `${label}: ${value} `,

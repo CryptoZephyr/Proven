@@ -1,5 +1,5 @@
 import { createElement as h } from "react";
-import { Canvas, Heading, Text } from "@hyper-elements/react";
+import { Canvas, Column, Heading, Text } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
 import { factList, prose, OFFICIAL_DOMAINS } from "./migration.mjs";
 import { factRows, SAMPLE_NOTE } from "./migration-shared.mjs";
@@ -25,12 +25,18 @@ export const migrationCard = template({
     links: { domains: OFFICIAL_DOMAINS },
   },
   render(v) {
+    const font = "DejaVu Sans";
     return h(
       Canvas,
-      { width: 1200, height: 630, theme: proven.theme ?? proven, fonts: [{ family: "DejaVu Sans", src: "../assets/fonts/DejaVuSans.ttf", weight: 400, style: "normal" }, { family: "DejaVu Sans", src: "../assets/fonts/DejaVuSans-Bold.ttf", weight: 700, style: "normal" }], style: { padding: 64, gap: 24, backgroundColor: "#FAF7F0", justifyContent: "center", fontFamily: "DejaVu Sans" } },
-      h(Heading, { level: 1, style: { fontSize: 64, color: "#111827", fontFamily: "DejaVu Sans" } }, v.headline),
-      h(Text, { style: { fontSize: 28, color: "#111827", fontFamily: "DejaVu Sans" } }, v.line),
-      h(Text, null, SAMPLE_NOTE), ...factRows(v.facts),
+      { width: 1200, height: 630, theme: proven.theme ?? proven, fonts: [{ family: font, src: "../assets/fonts/DejaVuSans.ttf", weight: 400, style: "normal" }, { family: font, src: "../assets/fonts/DejaVuSans-Bold.ttf", weight: 700, style: "normal" }], style: { backgroundColor: "#FAF7F0", fontFamily: font, gap: 0 } },
+      h(Column, { style: { backgroundColor: "#111827", padding: [28, 64], gap: 8 } },
+        h(Text, { style: { fontSize: 30, fontWeight: 700, color: "#FFFFFF", fontFamily: font } }, "Proven"),
+        h(Text, { style: { fontSize: 18, color: "#F59E0B", fontFamily: font } }, "Sample notice")),
+      h(Column, { style: { padding: [44, 64], gap: 18 } },
+        h(Heading, { level: 1, style: { fontSize: 60, color: "#111827", fontFamily: font } }, v.headline),
+        h(Text, { style: { fontSize: 26, color: "#111827", fontFamily: font } }, v.line),
+        h(Column, { style: { gap: 6 } }, ...factRows(v.facts).map((node) => node)),
+        h(Text, { style: { fontSize: 16, color: "#6B7280", fontFamily: font } }, SAMPLE_NOTE)),
     );
   },
 });
