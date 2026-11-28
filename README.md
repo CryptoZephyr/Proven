@@ -52,7 +52,7 @@ Tested on Node.js 26.12.1.
 ```bash
 npm install
 npm run facts         # re-read the facts from Ethereum and compare with the snapshot
-npm test              # 41 tests: every Gate A case, the outputs, readable refusals, address warnings
+npm test              # 43 tests: every Gate A case, the outputs, readable refusals, address warnings
 npm run demo          # brief, refused draft, fixed draft, render -> out/demo/migration-email.html
 npm run previews      # the demo email as Outlook, Gmail and Apple Mail draw it -> out/clients/
 npx hyper-elements check designs/migration-email.mjs designs/migration-page.mjs designs/migration-pdf.mjs designs/migration-card.mjs

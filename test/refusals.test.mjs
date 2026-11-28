@@ -8,11 +8,11 @@ const refusals = (body) => readableCheck(migrationEmail, { ...honest, body }).di
 
 test("digit is named", () => {
   const [d] = refusals("Get 50% now");
-  assert.equal(d.message, 'body: refused, it contains digit "5".');
+  assert.equal(d.message, 'body: refused, it contains digit or numeral "5".');
 });
 
 test("percent sign is named", () => {
-  assert.equal(explainProse("up 50%")?.kind, "digit");
+  assert.equal(explainProse("up 50%")?.kind, "digit or numeral");
   assert.equal(explainProse("a % fee")?.found, "%");
 });
 
@@ -27,7 +27,7 @@ test("date word is named", () => {
 
 test("urgency word and phrase are named", () => {
   assert.equal(explainProse("Urgent: act now")?.found, "Urgent");
-  assert.equal(explainProse("Last Chance")?.found, "Last");
+  assert.equal(explainProse("Last Chance")?.kind, "urgency phrase");
   assert.equal(explainProse("Don't  miss this")?.kind, "urgency phrase");
 });
 
@@ -38,6 +38,18 @@ test("clean prose is not explained", () => {
 test("readable message never prints the regex", () => {
   for (const d of refusals("Migrate before Friday")) {
     assert.ok(!d.message.includes("^(?!"), d.message);
-    assert.match(d.message, /urgency word "before"|date or time word "Friday"/);
+    assert.match(d.message, /date or time word "Friday"/);
+  }
+});
+
+test("numerals in any form are refused: fractions, roman, circled, plurals", () => {
+  for (const body of ["½ of the MATIC", "Ⅻ months", "① for ②", "Millions of holders", "Hundreds of wallets", "a quarter more", "a dozen tokens", "Migrate by Xmas"]) {
+    assert.ok(explainProse(body), `should refuse: ${body}`);
+  }
+});
+
+test("plain wording with now, last and before passes", () => {
+  for (const body of ["Migration is now live", "Read the last step", "Check this before you start"]) {
+    assert.equal(explainProse(body), null, `should pass: ${body}`);
   }
 });

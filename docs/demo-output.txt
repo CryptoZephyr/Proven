@@ -13,11 +13,10 @@ npm notice run node scripts/demo.mjs
 }
 
 == 2. Refused draft
-- body: refused, it contains digit "1".
-- body: refused, it contains digit "1".
+- body: refused, it contains digit or numeral "1".
+- body: refused, it contains digit or numeral "1".
 - body: refused, it contains date or time word "Friday".
-- body: refused, it contains urgency word "before".
-- body: refused, it contains urgency word "last".
+- body: refused, it contains urgency phrase "last chance".
 
 == 2b. Lookalike link and invented fact
 link:

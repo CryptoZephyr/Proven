@@ -12,17 +12,18 @@ const ci = (s) => s.replace(/[A-Za-z]/g, (c) => `[${c.toLowerCase()}${c.toUpperC
 const word = (w) => `\\b${ci(w)}\\b`;
 
 const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
-  "twelve", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand",
-  "million", "billion", "half", "double", "triple", "twice", "percent", "point"];
-const DATES = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "january", "february",
+  "twelve", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "hundreds",
+  "thousand", "thousands", "million", "millions", "billion", "billions", "trillion", "trillions", "dozen", "dozens",
+  "quarter", "quarters", "half", "halves", "double", "doubles", "triple", "twice", "percent", "point"];
+const DATES = ["xmas", "christmas", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "january", "february",
   "march", "april", "june", "july", "august", "september", "october", "november", "december", "today", "tomorrow",
   "tonight", "weekend", "week", "weeks", "month", "months", "year", "years", "day", "days"];
-const URGENCY = ["urgent", "urgency", "deadline", "closes", "closing", "expires", "expiring", "ends", "before", "until",
-  "soon", "hurry", "limited", "last", "final", "immediately", "now"];
+const URGENCY = ["urgent", "urgency", "deadline", "closes", "closing", "expires", "expiring", "ends", "until",
+  "soon", "hurry", "limited", "immediately"];
 const PHRASES = ["act now", "last chance", "don't miss", "dont miss"];
 
 const banned = [
-  "\\p{Nd}",            // digits in any script
+  "\\p{N}",            // digits and numerals in any script: 0-9, Arabic-Indic, fullwidth, fractions, circled, roman
   "%",
   ...NUMBER_WORDS.map(word),
   ...DATES.map(word),
@@ -54,7 +55,7 @@ export const OFFICIAL_DOMAINS = ["portal.polygon.technology"];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const wordAlt = (words) => new RegExp(`\\b(?:${words.map(esc).join("|")})\\b`, "iu");
 const PROSE_RULES = [
-  ["digit", /\p{Nd}/u],
+  ["digit or numeral", /\p{N}/u],
   ["percent sign", /%/],
   ["number word", wordAlt(NUMBER_WORDS)],
   ["date or time word", wordAlt(DATES)],
