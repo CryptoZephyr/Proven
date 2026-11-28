@@ -47,3 +47,43 @@ export const factList = prop.list(prop.choice(FACT_NAMES, { label: "Fact" }), {
 });
 
 export const OFFICIAL_DOMAINS = ["portal.polygon.technology"];
+
+// Readable refusals: the same rules as PROSE_PATTERN, each with a name, to say what was found.
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const wordAlt = (words) => new RegExp(`\\b(?:${words.map(esc).join("|")})\\b`, "iu");
+const PROSE_RULES = [
+  ["digit", /\p{Nd}/u],
+  ["percent sign", /%/],
+  ["number word", wordAlt(NUMBER_WORDS)],
+  ["date or time word", wordAlt(DATES)],
+  ["urgency word", wordAlt(URGENCY)],
+  ["urgency phrase", new RegExp(PHRASES.map((p) => esc(p).replace(/ /g, "\\s+")).join("|"), "iu")],
+];
+
+// The first banned thing in a prose value, named, or null when the value is clean.
+export function explainProse(text) {
+  for (const [kind, re] of PROSE_RULES) {
+    const m = text.match(re);
+    if (m) return { kind, found: m[0] };
+  }
+  return null;
+}
+
+// A template's check, with each prose refusal rewritten to name what was found.
+export function readableCheck(t, values) {
+  const r = t.check(values);
+  const diagnostics = r.diagnostics.map((d) => {
+    if (d.code !== "template/value") return d;
+    const field = d.path.replace(/^values\./, "");
+    const text = values?.[field];
+    if (typeof text !== "string") return d;
+    const why = explainProse(text);
+    if (!why) return d;
+    return {
+      ...d,
+      message: `${field}: refused, it contains ${why.kind} "${why.found}".`,
+      fix: `Remove "${why.found}". Numbers and dates come from the verified facts list. Urgency wording is not allowed.`,
+    };
+  });
+  return { ...r, diagnostics };
+}
