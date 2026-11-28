@@ -19,8 +19,14 @@ const DATES = ["xmas", "christmas", "monday", "tuesday", "wednesday", "thursday"
   "march", "april", "june", "july", "august", "september", "october", "november", "december", "today", "tomorrow",
   "tonight", "weekend", "week", "weeks", "month", "months", "year", "years", "day", "days"];
 const URGENCY = ["urgent", "urgency", "deadline", "closes", "closing", "expires", "expiring", "ends", "until",
-  "soon", "hurry", "limited", "immediately"];
-const PHRASES = ["act now", "last chance", "don't miss", "dont miss"];
+  "soon", "hurry", "limited", "immediately", "worthless"];
+// Loss threats ("now or lose it") are what fake migration sites use, so they are refused as phrases, while the
+// single words "now", "last" and "before" stay allowed in plain sentences.
+const PHRASES = ["act now", "last chance", "don't miss", "dont miss", "now or", "or lose", "or you lose",
+  "or you'll lose", "or you will lose", "lose your", "lose it", "lose them", "lose access", "be lost",
+  "or never", "right now", "too late", "while you can", "before it's gone", "will be burned", "will be deleted",
+  "will be frozen", "will be locked"];
+const phrase = (p) => `\\b${ci(p).replace(/ /g, "\\s+").replace(/'/g, "['\u2019]")}\\b`;
 
 const banned = [
   "\\p{N}",            // digits and numerals in any script: 0-9, Arabic-Indic, fullwidth, fractions, circled, roman
@@ -28,7 +34,7 @@ const banned = [
   ...NUMBER_WORDS.map(word),
   ...DATES.map(word),
   ...URGENCY.map(word),
-  ...PHRASES.map((p) => ci(p).replace(/ /g, "\\s+")),
+  ...PHRASES.map(phrase),
 ];
 
 // Prose: no digits, percent sign, number words, dates or urgency. Matched with "u" by prop.text.
@@ -60,7 +66,7 @@ const PROSE_RULES = [
   ["number word", wordAlt(NUMBER_WORDS)],
   ["date or time word", wordAlt(DATES)],
   ["urgency word", wordAlt(URGENCY)],
-  ["urgency phrase", new RegExp(PHRASES.map((p) => esc(p).replace(/ /g, "\\s+")).join("|"), "iu")],
+  ["urgency phrase", new RegExp(`\\b(?:${PHRASES.map((p) => esc(p).replace(/ /g, "\\s+").replace(/'/g, "['\u2019]")).join("|")})\\b`, "iu")],
 ];
 
 // The first banned thing in a prose value, named, or null when the value is clean.

@@ -53,3 +53,19 @@ test("plain wording with now, last and before passes", () => {
     assert.equal(explainProse(body), null, `should pass: ${body}`);
   }
 });
+
+test("loss threats are refused as phrases, plain now, last and before still pass", async () => {
+  const { PROSE_PATTERN, explainProse } = await import("../templates/migration.mjs");
+  const re = new RegExp(PROSE_PATTERN, "u");
+  const threats = ["Migrate now or lose it", "Swap or you'll lose your MATIC", "Swap or you’ll lose access",
+    "Your tokens will be burned", "Your MATIC will be deleted", "Migrate right now", "Do it while you can",
+    "Before it's too late", "Now or never", "Your balance will be frozen", "MATIC becomes worthless"];
+  for (const t of threats) {
+    assert.equal(re.test(t), false, t);
+    assert.ok(explainProse(t), t);
+  }
+  for (const t of ["Migration is now live", "Read the last step", "Check this before you start",
+    "Holders do not lose anything by waiting", "Everyone can migrate whenever they choose"]) {
+    assert.equal(re.test(t), true, t);
+  }
+});
