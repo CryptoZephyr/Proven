@@ -3,7 +3,7 @@ import { writeFile, mkdir } from "node:fs/promises";
 import { createElement as h } from "react";
 import { render } from "@hyper-elements/react";
 import { migrationEmail } from "../templates/migration-email.mjs";
-import { readableCheck } from "../templates/migration.mjs";
+import { explainProse, readableCheck } from "../templates/migration.mjs";
 
 const brief = {
   audience: "MATIC holders",
@@ -24,10 +24,17 @@ const refusedDraft = {
   facts: brief.facts,
 };
 const first = readableCheck(migrationEmail, refusedDraft);
-say("2. Refused draft", first.valid ? "UNEXPECTED: draft passed" : first.diagnostics
-  .filter((d) => d.severity === "error")
-  .map((d) => `- ${d.message}\n  fix: ${d.fix}`)
-  .join("\n"));
+const lines = [];
+for (const [field, text] of Object.entries(refusedDraft)) {
+  if (typeof text !== "string") continue;
+  // Every banned thing in the field, not only the first one the template reports.
+  let rest = text;
+  for (let why = explainProse(rest); why; why = explainProse(rest)) {
+    lines.push(`- ${field}: refused, it contains ${why.kind} "${why.found}".`);
+    rest = rest.replace(why.found, " ");
+  }
+}
+say("2. Refused draft", first.valid ? "UNEXPECTED: draft passed" : lines.join("\n"));
 
 // The agent's second draft: the same notice with the numbers taken from the verified facts and no urgency.
 const fixedDraft = {
