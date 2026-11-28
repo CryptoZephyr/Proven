@@ -3,7 +3,7 @@ import { Page, Heading, Link, Section, Text, Column } from "@hyper-elements/reac
 import { template } from "@hyper-elements/react/template";
 import { FACTS, factList, prose, OFFICIAL_DOMAINS } from "./migration.mjs";
 import { proven } from "../brand/theme.mjs";
-import { factRows } from "./migration-shared.mjs";
+import { factRows, SAMPLE_NOTE } from "./migration-shared.mjs";
 
 export const migrationPage = template({
   id: "proven.MigrationPage",
@@ -39,7 +39,7 @@ export const migrationPage = template({
         h(Column, { style: { gap: 16 } },
           h(Heading, { level: 1 }, v.headline),
           h(Text, null, v.body),
-          ...factRows(v.facts))),
+          h(Text, null, SAMPLE_NOTE), ...factRows(v.facts))),
     );
   },
 });

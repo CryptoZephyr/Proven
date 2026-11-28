@@ -12,6 +12,9 @@ const labels = {
   implementation: "Implementation",
 };
 
+// Locked: every output says it is a sample. The MATIC to POL migration is Polygon's past example.
+export const SAMPLE_NOTE = "Sample notice: Polygon's past MATIC to POL migration, shown as a template example. Not a notice for a live migration.";
+
 // Locked: fixed text in the template, not a field. Shown beside every address.
 export const ADDRESS_WARNING = "Warning: do not send tokens to this address. Migrate only through the official page.";
 const ADDRESS = /0x[0-9a-fA-F]{40}/;

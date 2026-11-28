@@ -7,7 +7,7 @@
     "oldToken": "MATIC 0x7D1AfA7B718fb893dB30A3aBc0Cfc608AaCfeBB0",
     "newToken": "POL 0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6",
     "ratio": "1 MATIC = 1 POL",
-    "migratedTotal": "9,638,122,032 MATIC",
+    "migratedTotal": "9,638,122,032 MATIC held by the contract, as of block 26516497",
     "deadline": null,
     "officialPage": "https://portal.polygon.technology/pol-upgrade"
   }

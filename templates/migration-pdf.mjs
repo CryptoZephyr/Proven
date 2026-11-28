@@ -3,7 +3,7 @@ import { Document, Heading, Text, Column } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
 import { factList, prose, OFFICIAL_DOMAINS } from "./migration.mjs";
 import { proven } from "../brand/theme.mjs";
-import { factRows } from "./migration-shared.mjs";
+import { factRows, SAMPLE_NOTE } from "./migration-shared.mjs";
 
 export const migrationPdf = template({
   id: "proven.MigrationRecord",
@@ -35,7 +35,7 @@ export const migrationPdf = template({
         h(Column, { style: { gap: 16 } },
           h(Heading, { level: 1 }, v.headline),
           h(Text, null, v.body),
-          ...factRows(v.facts))),
+          h(Text, null, SAMPLE_NOTE), ...factRows(v.facts))),
     );
   },
 });
