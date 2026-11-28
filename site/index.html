@@ -18,13 +18,13 @@
 
   :root {
     --paper: #F4F1EA; --paper-dim: #E9E4D8; --ink: #16181D; --graphite: #5B5F68; --rule: #D9D4C7;
-    --seal: #1D4ED8; --seal-deep: #173EA6; --redline: #B42318; --verified: #14663A; --on-ink: #F4F1EA; --on-ink-dim: #C9CCD3;
+    --seal: #1D4ED8; --seal-deep: #173EA6; --seal-on-ink: #8FB0FF; --redline: #B42318; --verified: #14663A; --on-ink: #F4F1EA; --on-ink-dim: #C9CCD3;
     --sans: "Inter Tight", Arial, Helvetica, sans-serif; --mono: "Geist Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --paper: #0F1115; --paper-dim: #1A1D23; --ink: #F4F1EA; --graphite: #A6AAB3; --rule: #2C3038;
-      --seal: #8FB0FF; --seal-deep: #8FB0FF; --redline: #FF8A7A; --verified: #6FD59A; --on-ink: #0F1115; --on-ink-dim: #3B3F47;
+      --seal: #8FB0FF; --seal-deep: #8FB0FF; --seal-on-ink: #1D4ED8; --redline: #FF8A7A; --verified: #6FD59A; --on-ink: #0F1115; --on-ink-dim: #3B3F47;
     }
   }
   * { box-sizing: border-box; }
@@ -111,11 +111,31 @@
   ol.apis code { font: 14px var(--mono); }
 
   footer { background: var(--ink); color: var(--on-ink); }
-  footer .wrap { padding-top: 96px; padding-bottom: 48px; }
-  footer .big { font-size: clamp(40px, 6vw, 88px); line-height: .95; letter-spacing: -.035em; font-weight: 700; margin: 0 0 64px; max-width: 14ch; }
-  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid var(--on-ink-dim); padding-top: 20px; font-size: 14px; }
+  footer .wrap { padding-top: 120px; padding-bottom: 40px; }
+  footer .hero-foot { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; padding-bottom: 112px; }
+  footer .big { font-size: clamp(48px, 7vw, 104px); line-height: .92; letter-spacing: -.035em; font-weight: 700; margin: 18px 0 24px; max-width: 12ch; }
+  footer .sub { font-size: 20px; color: var(--on-ink-dim); margin: 0 0 36px; max-width: 36ch; }
+  footer .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  footer .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+  footer .btn.solid { background: var(--on-ink); color: var(--ink); }
+  footer .btn.line { border: 1px solid var(--on-ink-dim); color: var(--on-ink); }
+  footer .btn:hover { opacity: .85; }
+  footer .reading { border-left: 2px solid var(--seal-on-ink); padding-left: 28px; }
+  footer .ratio { display: flex; align-items: flex-start; gap: 20px; font-weight: 700; line-height: .9; margin: 16px 0 12px; }
+  footer .ratio b { font-size: clamp(96px, 12vw, 168px); letter-spacing: -.04em; }
+  footer .ratio i { align-self: flex-start; margin-top: .12em; font-style: normal; font-weight: 400; font-size: clamp(64px, 8vw, 112px); color: var(--seal-on-ink); }
+  footer .ratio small { display: block; font: 600 14px var(--mono); letter-spacing: .14em; color: var(--on-ink-dim); margin-top: 10px; }
+  footer .seal { color: var(--seal-on-ink); }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid var(--on-ink-dim); padding-top: 20px; font-size: 14px; }
+  footer .row nav { display: flex; align-items: center; gap: 24px; }
   footer a { color: var(--on-ink); }
   footer .label { color: var(--on-ink-dim); }
+  footer .mark { color: var(--on-ink); font-size: 16px; }
+  @media (max-width: 900px) {
+    footer .wrap { padding-top: 72px; }
+    footer .hero-foot { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-bottom: 64px; }
+    footer .row nav { display: flex; flex-wrap: wrap; gap: 16px; }
+  }
 
   @media (max-width: 900px) {
     .wrap { padding: 0 20px; }
@@ -276,10 +296,31 @@
 
 <footer>
   <div class="wrap">
-    <p class="big">Every number, from the chain.</p>
+    <div class="hero-foot">
+      <div>
+        <div class="label">Proven · a Hyper Elements template pack</div>
+        <p class="big">Every number, from the chain.</p>
+        <p class="sub">Write the words. The facts are locked, and anything invented is refused before it renders.</p>
+        <div class="ctas">
+          <a class="btn solid" href="https://github.com/CryptoZephyr/Proven">Use the template</a>
+          <a class="btn line" href="files/designs/migration-email.html">See the sample email</a>
+        </div>
+      </div>
+      <div class="reading" aria-label="Verified ratio: 1 MATIC equals 1 POL, read at block 26,516,497">
+        <div class="label">Verified ratio · sample</div>
+        <div class="ratio" aria-hidden="true">
+          <span><b>1</b><small>MATIC</small></span><i>:</i><span><b>1</b><small>POL</small></span>
+        </div>
+        <div class="seal">Verified · Ethereum · block 26,516,497</div>
+      </div>
+    </div>
     <div class="row">
-      <span><a href="https://github.com/CryptoZephyr/Proven">github.com/CryptoZephyr/Proven</a> · MIT licence</span>
-      <span class="label">Sample · Polygon's past MATIC to POL migration · not a live notice</span>
+      <span class="mark">
+        <svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="11" cy="11" r="3" fill="var(--seal-on-ink)"/></svg>
+        Proven
+      </span>
+      <nav aria-label="Footer"><a href="#how">How it works</a><a href="#facts">Facts</a><a href="https://github.com/CryptoZephyr/Proven">GitHub</a><span class="label">MIT licence</span></nav>
+      <span class="label">Sample · Polygon's past migration · not a live notice</span>
     </div>
   </div>
 </footer>
