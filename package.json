@@ -19,8 +19,11 @@
   "dependencies": {
     "@hyper-elements/cli": "0.3.3",
     "@hyper-elements/react": "0.5.2",
+    "@react-pdf/renderer": "4.9.2",
+    "@resvg/resvg-js": "2.6.2",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "satori": "0.33.5"
   },
   "private": true,
   "license": "MIT",
