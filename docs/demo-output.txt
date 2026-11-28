@@ -1,0 +1,32 @@
+npm notice run proven@0.1.0 demo
+npm notice run node scripts/demo.mjs
+
+== 1. Brief
+{
+  "audience": "MATIC holders",
+  "goal": "Tell holders how to migrate MATIC to POL, with the verified ratio and the official page",
+  "facts": [
+    "ratio",
+    "migratedTotal",
+    "officialPage"
+  ]
+}
+
+== 2. Refused draft
+- body: refused, it contains digit "1".
+- body: refused, it contains digit "1".
+- body: refused, it contains date or time word "Friday".
+- body: refused, it contains urgency word "before".
+- body: refused, it contains urgency word "last".
+
+== 2b. Lookalike link and invented fact
+link:
+- template/link-domain: portal-polygon.technology isn't one of proven.MigrationEmail's domains (portal.polygon.technology) (required by proven.MigrationEmail)
+fact:
+- template/value: Fact: expected one of "contract", "implementation", "oldToken", "newToken", "ratio", "migratedTotal", "officialPage", not "bonusAirdrop"
+
+== 3. Fixed draft
+passes all checks
+
+== 4. Render
+wrote out/demo/migration-email.html (5227 bytes), 1 render notes

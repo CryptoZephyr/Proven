@@ -1,0 +1,83 @@
+# Proven
+
+**A Hyper Elements template that refuses invented numbers.** Any writer, human or AI agent, fills in the words of a token migration notice. Every ratio, contract address and migrated total comes from a verified fact, and the template refuses anything typed by hand.
+
+![Share card rendered from the template](docs/migration-card.png)
+
+*The share card above is rendered from the template with the sample facts. It is a sample notice, not a live migration.*
+
+## What it does
+
+One set of verified facts renders four outputs with the same theme:
+
+| Output | Template root | Who reads it |
+| --- | --- | --- |
+| Notice email | `Email` | Holders |
+| Official migration page | `Page` | Linked from every other output |
+| PDF record of the facts | `Document` | Exchanges, wallets and partners that republish the notice |
+| Share card | `Canvas` | X, Discord, Telegram |
+
+The guardrails are the point:
+
+- **Numbers come from facts only.** Prose fields refuse digits in any script, percent signs, number words, dates, weekdays, months and urgency wording. A refusal names what was found, for example `body: refused, it contains digit "5".`
+- **Facts are a closed list.** A fact that is not in the verified list is refused.
+- **Links go to the project's own domains.** A lookalike domain is refused by the link-domain rule.
+- **Every address carries a locked warning.** Next to any `0x` address the outputs say: do not send tokens to this address; migrate only through the official page.
+- **Every output says it is a sample.** The MATIC to POL migration is Polygon's past example.
+
+## The facts
+
+Read from Ethereum mainnet at block 26516497 with viem over a public RPC. The snapshot is `brand/facts.snapshot.json`, so the build runs offline.
+
+- Migration contract: `0x29e7DF7b6A1B2b07b731457f499E1696c60E2C4e` (EIP-1967 proxy)
+- Old token: MATIC `0x7D1AfA7B718fb893dB30A3aBc0Cfc608AaCfeBB0`, 18 decimals
+- New token: POL `0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6`, 18 decimals
+- Ratio: 1 MATIC = 1 POL, from the contract's verified source and one real migration transaction
+- Migrated total: 9,638,122,032 MATIC held by the contract at that block
+- Deadline: none in the verified source
+- Official page: https://portal.polygon.technology/pol-upgrade
+
+The snapshot is not live. The page does not re-read the chain.
+
+## Why it matters
+
+Migrations are copied. In Polygon's MATIC to POL migration, imToken, CoinJar and KuCoin each published their own notices or guides restating the project's facts. Fake migration sites copy those notices too, and Polygon warns that sending MATIC directly to the contract address loses the funds. Full sourcing is in `docs/EVIDENCE.md`.
+
+## Run it
+
+Tested on Node.js 26.12.1.
+
+```bash
+npm install
+npm test              # 41 tests: every Gate A case, the outputs, readable refusals, address warnings
+npm run demo          # brief, refused draft, fixed draft, render -> out/demo/migration-email.html
+npm run previews      # the demo email as Outlook, Gmail and Apple Mail draw it -> out/clients/
+npx hyper-elements check designs/migration-email.mjs designs/migration-page.mjs designs/migration-pdf.mjs designs/migration-card.mjs
+npx hyper-elements render designs/migration-page.mjs designs/migration-pdf.mjs designs/migration-card.mjs --out out
+```
+
+The demo output is in `docs/demo-output.txt`.
+
+## How Hyper Elements was used
+
+- `template()` from `@hyper-elements/react/template` defines the four templates (`templates/migration-*.mjs`) with typed fields and rules.
+- `prop.text` with a pattern holds the prose guardrails, and `prop.choice` over the verified fact names means an unlisted fact is refused.
+- `rules.links.domains` limits links to the official domain.
+- All four roots (`Email`, `Page`, `Document`, `Canvas`) render from one set of fields.
+- The CLI `check` and `render` run on the designs in `designs/`.
+- The email-clients package gives the client previews.
+- Theme tokens come from `defineTheme` in `brand/theme.mjs`.
+
+Pinned versions: `@hyper-elements/react` 0.5.2, `@hyper-elements/cli` 0.3.3, `@hyper-elements/email-clients` 0.5.3.
+
+## Limits
+
+- The sample is Polygon's past migration. It is labelled as a sample everywhere.
+- The facts are a snapshot. A notice for a live migration needs its own snapshot and facts file.
+- English only. Number words are checked in English only.
+- Only the migration notice is built. The claim notice is not.
+- The brand file's logo is not included.
+
+## Licence
+
+MIT. See `LICENSE`.
