@@ -35,7 +35,7 @@ export const migrationEmail = template({
       Email,
       { lang: "en", previewText: v.preview, theme: proven.theme ?? proven },
       h(Section, { style: { backgroundColor: "#111827", padding: 24 } },
-        h(Text, { style: { color: "#FFFFFF", fontSize: 20, fontWeight: 700 } }, "Proven")),
+        h(Text, { style: { color: "#FFFFFF", fontSize: 20, fontWeight: 700 } }, "Proven template example (sample)")),
       h(Section, { style: { padding: 32 } },
         h(Column, { style: { gap: 16 } },
           h(Heading, { level: 1 }, v.headline),
