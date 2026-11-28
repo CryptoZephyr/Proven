@@ -4,7 +4,8 @@
   "description": "Hyper Elements template pack for token migration notices (working name)",
   "scripts": {
     "check": "hyper-elements check emails/migration.tsx",
-    "test": "node --test test/"
+    "test": "node --test test/",
+    "demo": "node scripts/demo.mjs"
   },
   "repository": {
     "type": "git",
