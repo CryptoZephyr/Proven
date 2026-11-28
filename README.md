@@ -41,7 +41,7 @@ Read from Ethereum mainnet at block 26516497 with viem over a public RPC. The sn
 - Deadline: none in the verified source
 - Official page: https://portal.polygon.technology/pol-upgrade
 
-The snapshot is not live. The page does not re-read the chain.
+The snapshot is not live. The notice page does not re-read the chain. The verify page does: it checks the sample signature, and it re-reads the MATIC and POL addresses from the migration contract.
 
 ## Why it matters
 
@@ -56,7 +56,7 @@ Tested on Node.js 26.12.1.
 ```bash
 npm install
 npm run facts         # re-read the facts from Ethereum and compare with the snapshot
-npm test              # 45 tests: every Gate A case, the outputs, readable refusals, address warnings
+npm test              # 50 tests: every Gate A case, the outputs, readable refusals, address warnings, the sample signature
 npm run demo          # scripted demo: brief, refused draft, fixed draft, render -> out/demo/migration-email.html (drafts are hand-written, not from a model)
 npm run previews      # the demo email as Outlook, Gmail and Apple Mail draw it -> out/clients/
 npx hyper-elements check designs/migration-email.mjs designs/migration-page.mjs designs/migration-pdf.mjs designs/migration-card.mjs
@@ -84,6 +84,8 @@ Pinned versions: `@hyper-elements/react` 0.5.2, `@hyper-elements/cli` 0.3.3, `@h
 ## Limits
 
 - The sample is Polygon's past migration. It is labelled as a sample everywhere.
+- The signature is from a sample key, not Polygon's. The private key is not in the repo. Only the public address is, in `brand/notice.json`.
+- The verify page re-reads the token addresses from Ethereum. The ratio and the migrated total stay the snapshot.
 - The facts are a snapshot. A notice for a live migration needs its own snapshot and facts file.
 - English only. Number words are checked in English only.
 - Only the migration notice is built. The claim notice is not.

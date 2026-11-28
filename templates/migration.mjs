@@ -55,7 +55,7 @@ export const factList = prop.list(prop.choice(FACT_NAMES, { label: "Fact" }), {
   guidance: "Pick from the verified fact names only. Numbers, addresses and dates come from these, never typed.",
 });
 
-export const OFFICIAL_DOMAINS = ["portal.polygon.technology"];
+export const OFFICIAL_DOMAINS = ["portal.polygon.technology", "proven-rust.vercel.app"];
 
 // Readable refusals: the same rules as PROSE_PATTERN, each with a name, to say what was found.
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

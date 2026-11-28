@@ -33,3 +33,7 @@ https://portal.polygon.technology/pol-upgrade
 ---
 
 Facts verified with Proven · Verified · Ethereum · block 26,516,497
+
+Notice 97a3e8f7. Sample signature, not Polygon's.
+
+Verify this notice (https://proven-rust.vercel.app/verify.html)

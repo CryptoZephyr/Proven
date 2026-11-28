@@ -2,6 +2,11 @@ import { createElement as h } from "react";
 import { Column, Link, Span, Text } from "@hyper-elements/react";
 import { FACTS } from "./migration.mjs";
 import { color, font } from "../brand/theme.mjs";
+import notice from "../brand/notice.json" with { type: "json" };
+
+export const NOTICE_ID = notice.id;
+export const VERIFY_URL = notice.verifyUrl;
+export const NOTICE_LINE = `Notice ${NOTICE_ID}. Sample signature, not Polygon's.`;
 
 const labels = {
   ratio: "Ratio",

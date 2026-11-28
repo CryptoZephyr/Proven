@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify this notice · Proven</title>
+<style>
+  @font-face { font-family: "Inter Tight"; src: url(fonts/InterTight-400.woff) format("woff"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Inter Tight"; src: url(fonts/InterTight-700.woff) format("woff"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url(fonts/GeistMono-400.woff) format("woff"); font-weight: 400; font-display: swap; }
+  :root { --paper: #F4F1EA; --ink: #16181D; --graphite: #5B5F68; --rule: #D9D4C7; --seal: #1D4ED8; --redline: #B42318; --verified: #14663A; --sans: "Inter Tight", Arial, Helvetica, sans-serif; --mono: "Geist Mono", Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--sans); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  a { color: var(--seal); }
+  h1 { font-size: clamp(40px, 6vw, 64px); line-height: .95; letter-spacing: -.03em; margin: 12px 0 16px; }
+  .label { font: 600 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--graphite); }
+  .verdict { border-left: 4px solid var(--rule); padding: 16px 20px; margin: 28px 0; }
+  .verdict.green { border-color: var(--verified); }
+  .verdict.red { border-color: var(--redline); }
+  .verdict h2 { margin: 0 0 6px; font-size: 28px; letter-spacing: -.02em; }
+  .verdict.green h2 { color: var(--verified); }
+  .verdict.red h2 { color: var(--redline); }
+  pre { font: 13px/1.5 var(--mono); white-space: pre-wrap; background: #fff; border: 1px solid var(--rule); padding: 16px; }
+  button, .btn { font: 600 15px/1 var(--sans); background: var(--ink); color: var(--paper); border: 0; padding: 12px 16px; cursor: pointer; text-decoration: none; display: inline-block; }
+  button.line { background: transparent; color: var(--ink); border: 1px solid var(--ink); margin-left: 8px; }
+  .note { color: var(--graphite); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">Sample · not Polygon's key</div>
+  <h1>Verify this notice.</h1>
+  <p class="note">This page checks the sample signature and re-reads the migration contract from Ethereum. A signature proves who signed. It does not prove the signer is Polygon.</p>
+  <p>
+    <button id="genuine" type="button">Check the signed notice</button>
+    <button id="forged" class="line" type="button">Show a forged copy</button>
+  </p>
+  <div id="verdict" class="verdict" hidden></div>
+  <pre id="notice"></pre>
+  <p><a href="./">Back to Proven</a></p>
+</div>
+<script type="module">
+import { createPublicClient, http, recoverMessageAddress, getAddress } from "https://esm.sh/viem@2.58.8";
+import { mainnet } from "https://esm.sh/viem@2.58.8/chains";
+
+const notice = await (await fetch("./notice.json")).json();
+const verdict = document.querySelector("#verdict");
+const pre = document.querySelector("#notice");
+const migrationAbi = [
+  { type: "function", name: "matic", stateMutability: "view", inputs: [], outputs: [{ type: "address" }] },
+  { type: "function", name: "polygon", stateMutability: "view", inputs: [], outputs: [{ type: "address" }] },
+];
+
+function show(kind, title, body) {
+  verdict.hidden = false;
+  verdict.className = "verdict " + kind;
+  verdict.innerHTML = `<h2>${title}</h2><p>${body}</p>`;
+}
+function field(message, name) {
+  const line = message.split("\n").find((l) => l.startsWith(name + ": "));
+  return line ? line.slice(name.length + 2) : "";
+}
+function forge(message) {
+  return message.replace(/contract: (0x[0-9a-fA-F]{39})([0-9a-fA-F])/, (_, head, last) => {
+    const flipped = last.toLowerCase() === "a" ? "b" : "a";
+    return `contract: ${head}${flipped}`;
+  });
+}
+async function liveRead(message) {
+  const contract = getAddress(field(message, "contract"));
+  const oldToken = field(message, "oldToken").split(" ").pop();
+  const newToken = field(message, "newToken").split(" ").pop();
+  const client = createPublicClient({ chain: mainnet, transport: http("https://ethereum-rpc.publicnode.com") });
+  const matic = await client.readContract({ address: contract, abi: migrationAbi, functionName: "matic" });
+  const pol = await client.readContract({ address: contract, abi: migrationAbi, functionName: "polygon" });
+  const same = getAddress(matic) === getAddress(oldToken) && getAddress(pol) === getAddress(newToken);
+  return same
+    ? "The contract still returns the same MATIC and POL addresses as the signed notice."
+    : "The contract no longer returns the token addresses in the signed notice.";
+}
+async function check(message, forged) {
+  pre.textContent = message;
+  let recovered;
+  try {
+    recovered = await recoverMessageAddress({ message, signature: notice.signature });
+  } catch {
+    recovered = null;
+  }
+  const signed = recovered && recovered.toLowerCase() === notice.address.toLowerCase();
+  if (!signed) {
+    const changed = forged ? "The contract line changed by one character. " : "";
+    show("red", "Not signed. Do not act on it.", changed + "This copy does not match the sample signature.");
+    return;
+  }
+  let chain = "The live chain read did not complete, so a match is not confirmed.";
+  try { chain = await liveRead(message); } catch { /* leave the failure sentence */ }
+  show("green", "Signed by the sample issuer.", chain + " This key is a sample, not Polygon's.");
+}
+document.querySelector("#genuine").onclick = () => check(notice.message, false);
+document.querySelector("#forged").onclick = () => check(forge(notice.message), true);
+pre.textContent = notice.message;
+</script>
+</body>
+</html>
