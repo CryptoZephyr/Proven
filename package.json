@@ -6,7 +6,8 @@
     "check": "hyper-elements check designs/migration-email.mjs designs/migration-page.mjs designs/migration-pdf.mjs designs/migration-card.mjs",
     "test": "node --test test/*.test.mjs",
     "demo": "node scripts/demo.mjs",
-    "previews": "node scripts/previews.mjs"
+    "previews": "node scripts/previews.mjs",
+    "facts": "node scripts/read-facts.mjs"
   },
   "repository": {
     "type": "git",
@@ -38,5 +39,8 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "viem": "2.58.8"
   }
 }

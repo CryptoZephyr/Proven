@@ -34,7 +34,7 @@ Read from Ethereum mainnet at block 26516497 with viem over a public RPC. The sn
 - Migration contract: `0x29e7DF7b6A1B2b07b731457f499E1696c60E2C4e` (EIP-1967 proxy)
 - Old token: MATIC `0x7D1AfA7B718fb893dB30A3aBc0Cfc608AaCfeBB0`, 18 decimals
 - New token: POL `0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6`, 18 decimals
-- Ratio: 1 MATIC = 1 POL, from the contract's verified source and one real migration transaction
+- Ratio: 1 MATIC = 1 POL, from the contract's verified source. A real `migrate(uint256)` call at block 26488487 is `0x85ad50ffd592016dc2bd84f8cbf5660f59e6e166f935d3f7a624dd866bbb1d43`.
 - Migrated total: 9,638,122,032 MATIC held by the contract at that block
 - Deadline: none in the verified source
 - Official page: https://portal.polygon.technology/pol-upgrade
@@ -51,6 +51,7 @@ Tested on Node.js 26.12.1.
 
 ```bash
 npm install
+npm run facts         # re-read the facts from Ethereum and compare with the snapshot
 npm test              # 41 tests: every Gate A case, the outputs, readable refusals, address warnings
 npm run demo          # brief, refused draft, fixed draft, render -> out/demo/migration-email.html
 npm run previews      # the demo email as Outlook, Gmail and Apple Mail draw it -> out/clients/

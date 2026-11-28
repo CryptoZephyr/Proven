@@ -28,7 +28,7 @@ Every claim the project makes, with its source. A claim not on this page is not 
 
 - Polygon's official route for MATIC on Ethereum is portal.polygon.technology/pol-upgrade. [Polygon support](https://support.polygon.technology/support/solutions/articles/82000912953-how-can-i-migrate-my-matic-tokens-to-pol-)
 - Polygon warns that sending MATIC to the smart contract address results in loss of funds. [Polygon blog](https://polygon.technology/blog/matic-to-pol-migration-is-now-live-everything-you-need-to-know)
-- The contract is 1:1 with no deadline, read from its verified source and a real transaction on 2026-11-25. See `brand/facts.snapshot.json` and the Gate B record.
+- The contract is 1:1 with no deadline, read from its verified source. A real migration transaction is `0x85ad50ffd592016dc2bd84f8cbf5660f59e6e166f935d3f7a624dd866bbb1d43` (block 26488487, `migrate(uint256)`, status success on Blockscout). Re-read with `npm run facts`.
 
 ## Scale
 
