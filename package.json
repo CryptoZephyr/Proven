@@ -1,7 +1,7 @@
 {
   "name": "proven",
   "version": "0.1.0",
-  "description": "Proven: a Hyper Elements template pack for token migration notices. Numbers come from verified facts, never typed.",
+  "description": "Hyper Elements template pack for token migration notices. Refuses invented numbers.",
   "scripts": {
     "check": "hyper-elements check designs/migration-email.mjs designs/migration-page.mjs designs/migration-pdf.mjs designs/migration-card.mjs",
     "test": "node --test test/*.test.mjs",
