@@ -1,13 +1,35 @@
-Proven template example (sample)
+Sample issuer · Polygon's past migration
+
+Sample notice: Polygon's past MATIC to POL migration, shown as a template example. Not a notice for a live migration.
 
 MIGRATE YOUR MATIC TO POL
 
 Holders can migrate MATIC to POL through the migration contract. Anyone can migrate at any time they choose.
 
-Sample notice: Polygon's past MATIC to POL migration, shown as a template example. Not a notice for a live migration.
+Verified facts · read from the chain, not typed
 
-Ratio: 1 MATIC = 1 POL
+Ratio
 
-Migrated so far: 9,638,122,032 MATIC held by the contract, as of block 26516497
+1 MATIC = 1 POL
 
-Official page: https://portal.polygon.technology/pol-upgrade
+Verified · Ethereum · block 26,516,497
+
+Migrated so far
+
+9,638,122,032 MATIC held by the contract, as of block 26516497
+
+Verified · Ethereum · block 26,516,497
+
+Official page
+
+https://portal.polygon.technology/pol-upgrade
+
+Verified · Ethereum · block 26,516,497
+
+Open the official migration page (https://portal.polygon.technology/pol-upgrade)
+
+https://portal.polygon.technology/pol-upgrade
+
+---
+
+Facts verified with Proven · Verified · Ethereum · block 26,516,497

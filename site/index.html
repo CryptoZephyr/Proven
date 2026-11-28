@@ -5,50 +5,289 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proven: migration notices that refuse invented numbers</title>
 <meta name="description" content="A Hyper Elements template pack. One set of verified facts renders an email, a page, a PDF record and a share card. Numbers come from the chain, not from typing.">
+<meta property="og:title" content="Proven: numbers you can't make up">
+<meta property="og:description" content="A Hyper Elements template that refuses invented numbers. Sample: Polygon's past MATIC to POL migration.">
+<meta property="og:image" content="https://proven-rust.vercel.app/files/designs/migration-card.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  body { margin: 0; font-family: Inter, Arial, sans-serif; background: #FAF7F0; color: #111827; line-height: 1.5; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
-  h1 { font-size: 32px; margin: 0 0 12px; }
-  h2 { font-size: 20px; margin: 32px 0 8px; }
-  .note { background: #FFFFFF; border-left: 4px solid #F59E0B; padding: 12px 16px; margin: 20px 0; }
-  .warn { font-weight: 700; }
-  ul { padding-left: 20px; }
-  a { color: #111827; }
-  img { max-width: 100%; border: 1px solid #E7E2D6; border-radius: 8px; }
-  code { background: #FFFFFF; padding: 1px 4px; border-radius: 4px; }
+  @font-face { font-family: "Inter Tight"; src: url(fonts/InterTight-400.woff) format("woff"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Inter Tight"; src: url(fonts/InterTight-600.woff) format("woff"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Inter Tight"; src: url(fonts/InterTight-700.woff) format("woff"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url(fonts/GeistMono-400.woff) format("woff"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Geist Mono"; src: url(fonts/GeistMono-600.woff) format("woff"); font-weight: 600; font-display: swap; }
+
+  :root {
+    --paper: #F4F1EA; --paper-dim: #E9E4D8; --ink: #16181D; --graphite: #5B5F68; --rule: #D9D4C7;
+    --seal: #1D4ED8; --seal-deep: #173EA6; --redline: #B42318; --verified: #14663A; --on-ink: #F4F1EA; --on-ink-dim: #C9CCD3;
+    --sans: "Inter Tight", Arial, Helvetica, sans-serif; --mono: "Geist Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0F1115; --paper-dim: #1A1D23; --ink: #F4F1EA; --graphite: #A6AAB3; --rule: #2C3038;
+      --seal: #8FB0FF; --seal-deep: #8FB0FF; --redline: #FF8A7A; --verified: #6FD59A; --on-ink: #0F1115; --on-ink-dim: #3B3F47;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--sans); }
+  a { color: var(--seal-deep); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 64px; }
+  .label { font: 600 12px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--graphite); }
+  .mono { font-family: var(--mono); }
+  hr { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+  header.top { border-bottom: 1px solid var(--rule); }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 24px; }
+  .mark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  nav { display: flex; gap: 28px; font-size: 14px; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a:hover { color: var(--seal-deep); }
+  .sample-tag { white-space: nowrap; }
+
+  .sample-band { background: var(--paper-dim); border-top: 1px dashed var(--graphite); }
+  .sample-band .wrap { padding-top: 12px; padding-bottom: 12px; font-size: 14px; color: var(--graphite); }
+
+  .hero .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; padding-top: 112px; padding-bottom: 128px; align-items: end; }
+  .hero h1 { font-size: clamp(52px, 7.5vw, 112px); line-height: .92; letter-spacing: -.035em; margin: 18px 0 28px; font-weight: 700; }
+  .hero p.lede { font-size: 20px; color: var(--graphite); max-width: 30ch; margin: 0; }
+  .proof { border-left: 2px solid var(--seal); padding: 8px 0 8px 28px; }
+  .draft { font-size: 26px; line-height: 1.35; margin: 14px 0 6px; }
+  .draft del { color: var(--redline); text-decoration-thickness: 3px; text-decoration-color: var(--redline); }
+  .note-red { font: 600 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--redline); margin: 0 0 28px; }
+  .fixed { font-size: 26px; line-height: 1.35; margin: 14px 0 6px; }
+  .fact { display: inline-block; border-bottom: 2px solid var(--seal); color: var(--seal-deep); font-weight: 600; }
+  .seal { font: 600 12px/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--seal); }
+  .passed { color: var(--verified); }
+  @media (prefers-reduced-motion: no-preference) {
+    .draft del { animation: strike .5s .6s both; }
+    .note-red { animation: fade .3s 1.1s both; }
+    .fixed, .fixed + .seal { animation: stamp .3s 1.6s both; }
+    @keyframes strike { from { text-decoration-color: transparent; } to { text-decoration-color: var(--redline); } }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes stamp { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+  }
+
+  section.block .wrap { padding-top: 112px; padding-bottom: 112px; }
+  .head { display: grid; grid-template-columns: 3fr 9fr; gap: 64px; margin-bottom: 56px; }
+  .head .num { font: 600 13px var(--mono); letter-spacing: .14em; color: var(--graphite); padding-top: 14px; }
+  .head h2 { font-size: clamp(32px, 4vw, 52px); line-height: 1.02; letter-spacing: -.025em; margin: 0; max-width: 18ch; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ink); }
+  .cols > div { padding: 24px 32px 0 0; }
+  .cols > div + div { padding-left: 32px; border-left: 1px solid var(--rule); }
+  .cols h3 { font-size: 22px; margin: 12px 0 10px; letter-spacing: -.01em; }
+  .cols p { margin: 0 0 16px; color: var(--graphite); }
+  code.msg { display: block; font: 13px/1.5 var(--mono); color: var(--redline); background: transparent; border-left: 2px solid var(--redline); padding-left: 10px; }
+
+  .outputs { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; }
+  .shot { display: block; border: 1px solid var(--rule); background: #F4F1EA; text-decoration: none; color: var(--ink); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot .cap { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+  .stack { display: grid; gap: 16px; align-content: start; }
+  .file { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink); }
+  .file:first-child { border-top: 1px solid var(--ink); }
+  .file strong { font-size: 20px; }
+  .file:hover strong { color: var(--seal-deep); }
+
+  .facts { display: grid; grid-template-columns: 3fr 9fr; gap: 64px; }
+  .rail { border-left: 2px solid var(--seal); padding-left: 28px; display: grid; gap: 28px; }
+  .rail > * { min-width: 0; overflow-wrap: anywhere; }
+  .rail .v { font-size: 26px; font-weight: 600; letter-spacing: -.01em; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .plate { border-left: 3px solid var(--redline); padding-left: 16px; margin-left: -31px; }
+  .plate .v { font: 500 18px/1.4 var(--mono); word-break: break-all; }
+  .warn { font-weight: 700; color: var(--redline); margin: 6px 0 4px; }
+  .copy { font: 600 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; background: none; border: 1px solid var(--rule); color: var(--ink); padding: 8px 12px; min-height: 36px; cursor: pointer; border-radius: 2px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font: 600 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); border-bottom-color: var(--ink); }
+  td.in { font-size: 16px; }
+  td.out { font-family: var(--mono); font-size: 13px; }
+  .r { color: var(--redline); } .p { color: var(--verified); }
+
+  ol.apis { list-style: none; padding: 0; margin: 0; counter-reset: a; border-top: 1px solid var(--ink); }
+  ol.apis li { counter-increment: a; display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  ol.apis li::before { content: counter(a, decimal-leading-zero); font: 600 13px var(--mono); color: var(--graphite); padding-top: 3px; }
+  ol.apis code { font: 14px var(--mono); }
+
+  footer { background: var(--ink); color: var(--on-ink); }
+  footer .wrap { padding-top: 96px; padding-bottom: 48px; }
+  footer .big { font-size: clamp(40px, 6vw, 88px); line-height: .95; letter-spacing: -.035em; font-weight: 700; margin: 0 0 64px; max-width: 14ch; }
+  footer .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid var(--on-ink-dim); padding-top: 20px; font-size: 14px; }
+  footer a { color: var(--on-ink); }
+  footer .label { color: var(--on-ink-dim); }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 20px; }
+    nav { display: none; }
+    .hero .wrap, .head, .outputs, .facts { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .facts > *, .hero .wrap > * { min-width: 0; }
+    .hero .wrap { padding-top: 56px; padding-bottom: 72px; }
+    .draft, .fixed { font-size: 21px; }
+    section.block .wrap { padding-top: 72px; padding-bottom: 72px; }
+    .cols { grid-template-columns: 1fr; }
+    .cols > div, .cols > div + div { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+    .plate { margin-left: -31px; }
+    .sample-tag { display: none; }
+    table, tbody, tr, td { display: block; } thead { display: none; }
+    td { border: 0; padding: 4px 0; } tr { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Proven</h1>
-  <p>A Hyper Elements template pack for token migration notices. One set of verified facts renders an email, a page, a PDF record and a share card. Every ratio, contract address and migrated total comes from a fact read from Ethereum. The template refuses any number typed by hand.</p>
-
-  <div class="note">
-    <strong>Sample.</strong> These outputs use Polygon's past MATIC to POL migration as an example. They are not a notice for a live migration.
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Proven home">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="9.5" y="0" width="3" height="6" fill="var(--paper)"/><circle cx="11" cy="11" r="3" fill="var(--seal)"/></svg>
+      Proven
+    </a>
+    <nav aria-label="Sections">
+      <a href="#how">How it works</a><a href="#outputs">Outputs</a><a href="#facts">Facts</a><a href="#refused">Refused</a>
+      <a href="https://github.com/CryptoZephyr/Proven">GitHub</a>
+    </nav>
+    <span class="label sample-tag">Sample · Polygon's past migration</span>
   </div>
+</header>
 
-  <h2>Outputs</h2>
-  <ul>
-    <li><a href="files/designs/migration-email.html">Notice email (HTML)</a> and <a href="files/designs/migration-email.txt">plain text</a></li>
-    <li><a href="files/designs/migration-page.html">Official migration page (HTML)</a></li>
-    <li><a href="files/designs/migration-pdf.pdf">PDF record of the facts</a></li>
-    <li><a href="files/designs/migration-card.png">Share card (PNG)</a></li>
-  </ul>
+<div class="sample-band"><div class="wrap">Sample: every output here uses Polygon's past MATIC to POL migration as an example. None of it is a notice for a live migration.</div></div>
 
-  <h2>The card</h2>
-  <img src="files/designs/migration-card.png" alt="Share card: MATIC moves to POL, with the verified ratio and the official page">
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="label">A Hyper Elements template pack</div>
+        <h1>Numbers you can't make up.</h1>
+        <p class="lede">Anyone can write the words of a token migration notice, a person or an AI agent. Every number, address and date comes from the chain. The template refuses the rest.</p>
+      </div>
+      <div class="proof" aria-label="Example: a draft refused, then fixed">
+        <div class="label">Draft</div>
+        <p class="draft">Swap <del>1:1.5</del> before <del>Friday</del>, <del>last chance</del>.</p>
+        <p class="note-red">Refused · digit or numeral "1" · date or time word "Friday" · urgency phrase "last chance"</p>
+        <div class="label">Fixed</div>
+        <p class="fixed">Holders can migrate at <span class="fact">1 MATIC = 1 POL</span> through the official page.</p>
+        <div class="seal"><span class="passed">Passed</span> · Verified · Ethereum · block 26,516,497</div>
+      </div>
+    </div>
+  </section>
+  <hr>
 
-  <h2>Facts</h2>
-  <p>Read from Ethereum mainnet at block 26516497, saved as a snapshot. The snapshot is not live: this page does not re-read the chain.</p>
-  <ul>
-    <li>Migration contract: <code>0x29e7DF7b6A1B2b07b731457f499E1696c60E2C4e</code></li>
-    <li>Ratio: 1 MATIC = 1 POL</li>
-    <li>Official page: <a href="https://portal.polygon.technology/pol-upgrade">portal.polygon.technology/pol-upgrade</a></li>
-  </ul>
-  <p class="warn">Do not send tokens to any contract address. Migrate only through the official page.</p>
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="head"><div class="num">01 / How it works</div><h2>Words are open. Facts are locked.</h2></div>
+      <div class="cols">
+        <div>
+          <div class="label">Words</div>
+          <h3>Anyone writes the notice</h3>
+          <p>Prose fields accept words only. No digits in any script, no number words, no dates, no urgency.</p>
+          <code class="msg">body: refused, it contains digit or numeral "1".</code>
+        </div>
+        <div>
+          <div class="label">Facts</div>
+          <h3>Numbers come from the chain</h3>
+          <p>Ratio, contract, tokens and migrated total are read from Ethereum and picked by name. A fact that doesn't exist is refused.</p>
+          <code class="msg">Fact: expected one of "contract", … not "bonusAirdrop"</code>
+        </div>
+        <div>
+          <div class="label">Links</div>
+          <h3>Only the official domain</h3>
+          <p>Links can go only to the project's own domain. A lookalike is refused before anything renders.</p>
+          <code class="msg">portal-polygon.technology isn't one of proven.MigrationEmail's domains</code>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr>
 
-  <h2>Source</h2>
-  <p><a href="https://github.com/CryptoZephyr/Proven">github.com/CryptoZephyr/Proven</a>, MIT licence.</p>
+  <section class="block" id="outputs">
+    <div class="wrap">
+      <div class="head"><div class="num">02 / Four outputs</div><h2>One set of facts. Four formats.</h2></div>
+      <div class="outputs">
+        <a class="shot" href="files/designs/migration-card.png">
+          <img src="files/designs/migration-card.png" width="1200" height="630" alt="Sample share card: MATIC moves to POL, the verified ratio 1 to 1, the official page, and the sample label">
+          <span class="cap"><span class="label">Share card · Canvas · PNG</span><span class="label">1200 × 630</span></span>
+        </a>
+        <div class="stack">
+          <a class="file" href="files/designs/migration-email.html"><strong>Notice email</strong><span class="label">Email · HTML</span></a>
+          <a class="file" href="files/designs/migration-email.txt"><strong>Plain text email</strong><span class="label">Email · TXT</span></a>
+          <a class="file" href="files/designs/migration-page.html"><strong>Official migration page</strong><span class="label">Page · HTML</span></a>
+          <a class="file" href="files/designs/migration-pdf.pdf"><strong>Migration facts record</strong><span class="label">Document · PDF</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr>
+
+  <section class="block" id="facts">
+    <div class="wrap">
+      <div class="head"><div class="num">03 / The facts</div><h2>Every number carries its source.</h2></div>
+      <div class="facts">
+        <p class="label">Read from Ethereum mainnet at block 26,516,497 and saved as a snapshot. This page does not re-read the chain.</p>
+        <div class="rail">
+          <div><div class="label">Ratio</div><div class="v">1 MATIC = 1 POL</div><div class="seal">Verified · Ethereum · block 26,516,497</div></div>
+          <div><div class="label">Migrated so far</div><div class="v">9,638,122,032 MATIC</div><div class="seal">Held by the contract at block 26,516,497</div></div>
+          <div class="plate">
+            <div class="label">Migration contract</div>
+            <div class="v" id="addr" aria-label="Migration contract address 0x29e7DF7b6A1B2b07b731457f499E1696c60E2C4e">0x29e7DF7b6A1B2b07b731457f499E1696c60E2C4e</div>
+            <p class="warn">Warning: do not send tokens to this address. Migrate only through the official page.</p>
+            <button class="copy" type="button" data-copy="0x29e7DF7b6A1B2b07b731457f499E1696c60E2C4e">Copy address</button>
+          </div>
+          <div><div class="label">Official page</div><div class="v"><a href="https://portal.polygon.technology/pol-upgrade">portal.polygon.technology/pol-upgrade</a></div><div class="seal">From Polygon's support article</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr>
+
+  <section class="block" id="refused">
+    <div class="wrap">
+      <div class="head"><div class="num">04 / What gets refused</div><h2>Real cases from the test suite.</h2></div>
+      <table>
+        <thead><tr><th>Written</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td class="in">Swap at 1:1.5</td><td class="out r">Refused · digit or numeral</td></tr>
+          <tr><td class="in">Swap at one point five</td><td class="out r">Refused · number word</td></tr>
+          <tr><td class="in">Migrate before Friday</td><td class="out r">Refused · date or time word</td></tr>
+          <tr><td class="in">Migrate now or lose it</td><td class="out r">Refused · urgency phrase</td></tr>
+          <tr><td class="in">Swap at ½ ratio</td><td class="out r">Refused · digit or numeral</td></tr>
+          <tr><td class="in">Fact: bonusAirdrop</td><td class="out r">Refused · not a verified fact</td></tr>
+          <tr><td class="in">Link to portal-polygon.technology</td><td class="out r">Refused · not an official domain</td></tr>
+          <tr><td class="in">Migration is now live</td><td class="out p">Passes</td></tr>
+          <tr><td class="in">Everyone can migrate whenever they choose</td><td class="out p">Passes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <hr>
+
+  <section class="block" id="built">
+    <div class="wrap">
+      <div class="head"><div class="num">05 / Built on Hyper Elements</div><h2>The guardrails are the library's own.</h2></div>
+      <ol class="apis">
+        <li><span><code>template()</code> from <code>@hyper-elements/react/template</code>: four templates with typed fields and rules.</span></li>
+        <li><span><code>prop.text</code> with a pattern: the prose guardrail, enforced as a validation error.</span></li>
+        <li><span><code>prop.choice</code> over the verified fact names: an unlisted fact is refused.</span></li>
+        <li><span><code>rules.links.domains</code>: links only to the official domain.</span></li>
+        <li><span>All four roots: <code>Email</code>, <code>Page</code>, <code>Document</code> and <code>Canvas</code>, from one theme.</span></li>
+        <li><span>The CLI <code>check</code> and <code>render</code>, and email previews for Outlook, Gmail and Apple Mail.</span></li>
+      </ol>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Every number, from the chain.</p>
+    <div class="row">
+      <span><a href="https://github.com/CryptoZephyr/Proven">github.com/CryptoZephyr/Proven</a> · MIT licence</span>
+      <span class="label">Sample · Polygon's past MATIC to POL migration · not a live notice</span>
+    </div>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch { b.textContent = "Select and copy"; }
+    setTimeout(() => (b.textContent = "Copy address"), 1600);
+  }));
+</script>
 </body>
 </html>
