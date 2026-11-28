@@ -1,5 +1,7 @@
 # Proven
 
+Live preview: https://proven-rust.vercel.app (a sample notice, rendered from the same template)
+
 **A Hyper Elements template that refuses invented numbers.** Any writer, human or AI agent, fills in the words of a token migration notice. Every ratio, contract address and migrated total comes from a verified fact, and the template refuses anything typed by hand.
 
 ![Share card rendered from the template](docs/migration-card.png)
