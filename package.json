@@ -4,7 +4,7 @@
   "description": "Hyper Elements template pack for token migration notices (working name)",
   "scripts": {
     "check": "hyper-elements check emails/migration.tsx",
-    "test": "node --test"
+    "test": "node --test test/"
   },
   "repository": {
     "type": "git",
@@ -18,7 +18,9 @@
   "homepage": "https://github.com/CryptoZephyr/Hyper-Elements#readme",
   "dependencies": {
     "@hyper-elements/cli": "0.3.3",
-    "@hyper-elements/react": "0.5.2"
+    "@hyper-elements/react": "0.5.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
   },
   "private": true,
   "license": "MIT"
