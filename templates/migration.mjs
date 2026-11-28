@@ -1,4 +1,6 @@
 import { prop } from "@hyper-elements/react";
+
+export { prop };
 import facts from "../brand/facts.snapshot.json" with { type: "json" };
 
 // Only facts that the verified snapshot holds may be shown. Anything else is refused by the choice field.

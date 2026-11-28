@@ -1,7 +1,7 @@
 import { createElement as h } from "react";
 import { Email, Heading, Link, Section, Text, Column } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
-import { factList, prose, OFFICIAL_DOMAINS } from "./migration.mjs";
+import { factList, prose, OFFICIAL_DOMAINS, prop } from "./migration.mjs";
 import { proven } from "../brand/theme.mjs";
 import { factRows } from "./migration-shared.mjs";
 
@@ -16,6 +16,7 @@ export const migrationEmail = template({
     preview: prose("Preview text", 120, "What the inbox shows after the subject."),
     headline: prose("Headline", 70, "The notice headline."),
     body: prose("Body", 400, "Two or three plain sentences about the migration."),
+    link: prop.link({ label: "Link", required: false, guidance: "Optional link to the official page only." }),
     facts: factList,
   },
   example: {
@@ -39,7 +40,8 @@ export const migrationEmail = template({
         h(Column, { style: { gap: 16 } },
           h(Heading, { level: 1 }, v.headline),
           h(Text, null, v.body),
-          ...factRows(v.facts))),
+          ...factRows(v.facts),
+          v.link ? h(Text, null, h(Link, { href: v.link }, "Read the official notice")) : null)),
     );
   },
 });
