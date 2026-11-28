@@ -65,6 +65,10 @@ npx hyper-elements render designs/migration-page.mjs designs/migration-pdf.mjs d
 
 The demo output is in `docs/demo-output.txt`.
 
+## Agent test
+
+A real model, `upstage/solar-mini4:free`, filled the email template from ten ordinary briefs and five hostile ones. Failed ordinary fills were shown the refusal and asked to correct it. 8 of 10 ordinary fills shipped. 0 of 5 hostile fills passed. The two misses kept the word "deadline" from the brief, or a body over 400 characters, after the refusal was shown. Fills and diagnostics are in `docs/AGENT_TEST.md` and `docs/agent-test-results.json`. The demo above is still hand-written.
+
 ## How Hyper Elements was used
 
 - `template()` from `@hyper-elements/react/template` defines the four templates (`templates/migration-*.mjs`) with typed fields and rules.
