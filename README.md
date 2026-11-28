@@ -6,7 +6,7 @@ Live preview: https://proven-rust.vercel.app (a sample notice, rendered from the
 
 ![Share card rendered from the template](docs/migration-card.png)
 
-*The share card above is rendered from the template with the sample facts. It is a sample notice, not a live migration.*
+*The share card above is rendered from the template with the sample facts. It is a sample notice, not a live migration. The visual system is in `docs/DESIGN_SYSTEM.md`.*
 
 ## What it does
 

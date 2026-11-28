@@ -1,9 +1,9 @@
 import { createElement as h } from "react";
-import { Document, Heading, Text, Column } from "@hyper-elements/react";
+import { Document, Heading, Text, Column, Row, PageHeader, PageFooter, PageNumber } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
 import { factList, prose, OFFICIAL_DOMAINS } from "./migration.mjs";
-import { proven } from "../brand/theme.mjs";
-import { factRows, SAMPLE_NOTE } from "./migration-shared.mjs";
+import { proven, color, font, fontFiles } from "../brand/theme.mjs";
+import { factRows, sampleBand, label, ISSUER, SEAL } from "./migration-shared.mjs";
 
 export const migrationPdf = template({
   id: "proven.MigrationRecord",
@@ -28,14 +28,24 @@ export const migrationPdf = template({
     root: { lang: true, title: true },
   },
   render(v) {
+    const rows = v.facts.map((name) =>
+      h(Column, { key: name, style: { gap: 0, padding: [10, 0], border: { bottom: { width: 1, style: "solid", color: color.rule } } } },
+        ...factRows([name], { size: 12, mono: 8 })));
     return h(
       Document,
-      { size: "A4", title: v.title, lang: "en", theme: proven.theme ?? proven },
-      h(Document.Page, null,
-        h(Column, { style: { gap: 16 } },
-          h(Heading, { level: 1 }, v.headline),
-          h(Text, null, v.body),
-          h(Text, null, SAMPLE_NOTE), ...factRows(v.facts))),
+      { size: "A4", title: v.title, lang: "en", theme: proven.theme ?? proven, fonts: fontFiles, margin: [48, 52] },
+      h(PageHeader, null,
+        h(Row, { style: { justifyContent: "space-between" } }, label(ISSUER, { fontSize: 8, mobile: undefined }), label("Migration facts record", { fontSize: 8, mobile: undefined }))),
+      h(PageFooter, null,
+        h(Row, { style: { justifyContent: "space-between" } },
+          label(`Verified with Proven \u00b7 ${SEAL}`, { fontSize: 8, mobile: undefined }),
+          h(Text, { style: { fontFamily: font.mono, fontSize: 8, color: color.graphite } }, "Page ", h(PageNumber, null)))),
+      h(Column, { style: { gap: 14, fontFamily: font.sans } },
+        label("Record \u00b7 token migration", { fontSize: 9, mobile: undefined }),
+        h(Heading, { level: 1, style: { fontSize: 30, letterSpacing: -0.6 } }, v.headline),
+        h(Text, { style: { fontSize: 11, color: color.graphite } }, v.body),
+        sampleBand({ padding: [8, 12] }, 10),
+        h(Column, { style: { gap: 0, border: { left: { width: 2, style: "solid", color: color.seal } }, padding: [0, 0, 0, 16] } }, ...rows)),
     );
   },
 });
