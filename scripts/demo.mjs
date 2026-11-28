@@ -36,6 +36,12 @@ for (const [field, text] of Object.entries(refusedDraft)) {
 }
 say("2. Refused draft", first.valid ? "UNEXPECTED: draft passed" : lines.join("\n"));
 
+// Two more refusals from the demo flow: a lookalike link, and a fact that does not exist.
+const lookalike = readableCheck(migrationEmail, { ...refusedDraft, body: "Read the notice.", link: "https://portal-polygon.technology/pol-upgrade" });
+const invented = readableCheck(migrationEmail, { ...refusedDraft, body: "Migrate with the extra bonus.", facts: ["ratio", "bonusAirdrop"] });
+const errors = (r) => r.diagnostics.filter((d) => d.severity === "error").map((d) => `- ${d.code}: ${d.message}`).join("\n");
+say("2b. Lookalike link and invented fact", `link:\n${errors(lookalike) || "UNEXPECTED: passed"}\nfact:\n${errors(invented) || "UNEXPECTED: passed"}`);
+
 // The agent's second draft: the same notice with the numbers taken from the verified facts and no urgency.
 const fixedDraft = {
   ...refusedDraft,
