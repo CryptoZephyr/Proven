@@ -23,5 +23,11 @@
     "react-dom": "18.3.1"
   },
   "private": true,
-  "license": "MIT"
+  "license": "MIT",
+  "hyperElements": {
+    "templates": [
+      "templates/**",
+      "brand/**"
+    ]
+  }
 }
