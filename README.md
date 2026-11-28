@@ -4,6 +4,8 @@ Live preview: https://proven-rust.vercel.app (a sample notice, rendered from the
 
 **Facts are read from Ethereum, not typed.** Proven renders a sample token migration notice as an email, a page, a PDF record and a share card. The ratio, the contract addresses and the migrated total come from a verified read of the chain. The urgency wording fake migration sites use is refused.
 
+![Redline hero: a bad draft refused, then a notice fixed from chain facts](docs/hero.gif)
+
 ![Share card rendered from the template](docs/migration-card.png)
 
 *The share card above is rendered from the template with the sample facts. It is a sample notice, not a live migration. The visual system is in `docs/DESIGN_SYSTEM.md`.*
