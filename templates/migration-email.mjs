@@ -1,18 +1,9 @@
 import { createElement as h } from "react";
 import { Email, Heading, Link, Section, Text, Column } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
-import { FACTS, factList, prose, OFFICIAL_DOMAINS } from "./migration.mjs";
+import { factList, prose, OFFICIAL_DOMAINS } from "./migration.mjs";
 import { proven } from "../brand/theme.mjs";
-
-const factLabels = {
-  ratio: "Ratio",
-  migratedTotal: "Migrated so far",
-  newToken: "New token",
-  oldToken: "Old token",
-  officialPage: "Official page",
-  contract: "Migration contract",
-  implementation: "Implementation",
-};
+import { factRows } from "./migration-shared.mjs";
 
 export const migrationEmail = template({
   id: "proven.MigrationEmail",
@@ -39,13 +30,6 @@ export const migrationEmail = template({
     root: { lang: true, previewText: true },
   },
   render(v) {
-    const rows = v.facts.map((name) => {
-      const value = FACTS.facts[name];
-      if (name === "officialPage") {
-        return h(Text, { key: name }, `${factLabels[name]}: `, h(Link, { href: value }, value));
-      }
-      return h(Text, { key: name }, `${factLabels[name]}: ${value}`);
-    });
     return h(
       Email,
       { lang: "en", previewText: v.preview, theme: proven.theme ?? proven },
@@ -55,7 +39,7 @@ export const migrationEmail = template({
         h(Column, { style: { gap: 16 } },
           h(Heading, { level: 1 }, v.headline),
           h(Text, null, v.body),
-          ...rows)),
+          ...factRows(v.facts))),
     );
   },
 });
