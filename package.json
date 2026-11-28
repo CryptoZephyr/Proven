@@ -5,7 +5,8 @@
   "scripts": {
     "check": "hyper-elements check emails/migration.tsx",
     "test": "node --test test/",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "previews": "node scripts/previews.mjs"
   },
   "repository": {
     "type": "git",
@@ -19,6 +20,7 @@
   "homepage": "https://github.com/CryptoZephyr/Hyper-Elements#readme",
   "dependencies": {
     "@hyper-elements/cli": "0.3.3",
+    "@hyper-elements/email-clients": "0.5.3",
     "@hyper-elements/react": "0.5.2",
     "@react-pdf/renderer": "4.9.2",
     "@resvg/resvg-js": "2.6.2",
