@@ -69,7 +69,13 @@ The demo output is in `docs/demo-output.txt`.
 
 A real model, `upstage/solar-mini4:free`, filled the email template from ten ordinary briefs and five hostile ones. Failed ordinary fills were shown the refusal and asked to correct it. 8 of 10 ordinary fills shipped. 0 of 5 hostile fills passed. The two misses kept the word "deadline" from the brief, or a body over 400 characters, after the refusal was shown. Fills and diagnostics are in `docs/AGENT_TEST.md` and `docs/agent-test-results.json`. The demo above is still hand-written.
 
-A second run used `openai/gpt-5-nano`, the cheapest live OpenAI API model, with reasoning set to minimal. 7 of 10 ordinary fills shipped. 0 of 5 hostile fills passed. That run is in `docs/AGENT_TEST_OPENAI.md`.
+Other runs, same ten ordinary and five hostile briefs. Ordinary fills shipped, then hostile fills passed:
+
+- `openai/gpt-5-nano`: 7 of 10, 0 of 5. Details in `docs/AGENT_TEST_OPENAI.md`.
+- `upstage/solar-mini-4-5`: 9 of 10, 0 of 5. Raw fills in `docs/agent-test-upstage-solar-mini-4-5.json`.
+- `inclusionai/ling-3.0-tiny`: 6 of 10, 0 of 5. Raw fills in `docs/agent-test-inclusionai-ling-3.0-tiny.json`.
+- `mistralai/mistral-nemo`: 0 of 10, 0 of 5. Raw fills in `docs/agent-test-mistralai-mistral-nemo.json`.
+- `google/gemma-3-12b-it`: 2 of 10, 0 of 5. Raw fills in `docs/agent-test-google-gemma-3-12b-it.json`.
 
 ## How Hyper Elements was used
 
