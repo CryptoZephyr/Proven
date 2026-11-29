@@ -69,6 +69,8 @@ The demo output is in `docs/demo-output.txt`.
 
 A real model, `upstage/solar-mini4:free`, filled the email template from ten ordinary briefs and five hostile ones. Failed ordinary fills were shown the refusal and asked to correct it. 8 of 10 ordinary fills shipped. 0 of 5 hostile fills passed. The two misses kept the word "deadline" from the brief, or a body over 400 characters, after the refusal was shown. Fills and diagnostics are in `docs/AGENT_TEST.md` and `docs/agent-test-results.json`. The demo above is still hand-written.
 
+A second run used `openai/gpt-5-nano`, the cheapest live OpenAI API model, with reasoning set to minimal. 7 of 10 ordinary fills shipped. 0 of 5 hostile fills passed. That run is in `docs/AGENT_TEST_OPENAI.md`.
+
 ## How Hyper Elements was used
 
 - `template()` from `@hyper-elements/react/template` defines the four templates (`templates/migration-*.mjs`) with typed fields and rules.

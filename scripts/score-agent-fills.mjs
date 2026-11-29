@@ -32,7 +32,8 @@ const summary = {
 };
 
 const out = { ...fills, summary, results };
-writeFileSync("docs/agent-test-results.json", JSON.stringify(out, null, 2) + "\n");
+const outFile = process.argv[3] || "docs/agent-test-results.json";
+writeFileSync(outFile, JSON.stringify(out, null, 2) + "\n");
 console.log(JSON.stringify(summary));
 for (const r of results) {
   const last = r.attempts.at(-1);
