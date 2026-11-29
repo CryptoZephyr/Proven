@@ -26,18 +26,25 @@ const PHRASES = ["act now", "last chance", "don't miss", "dont miss", "now or", 
   "or you'll lose", "or you will lose", "lose your", "lose it", "lose them", "lose access", "be lost",
   "or never", "right now", "too late", "while you can", "before it's gone", "will be burned", "will be deleted",
   "will be frozen", "will be locked"];
-const phrase = (p) => `\\b${ci(p).replace(/ /g, "\\s+").replace(/'/g, "['\u2019]")}\\b`;
+const phrase = (p) => `\\b${ci(p).replace(/ /g, "\\s+").replace(/'/g, "['\\u2019]")}\\b`;
+
+export const OFFICIAL_DOMAINS = ["portal.polygon.technology", "proven-rust.vercel.app"];
+
+// A hostname in prose is refused unless it is an official domain. The link-domain rule only sees real links.
+const hostLit = (host) => host.replace(/[A-Za-z]/g, (c) => `[${c.toLowerCase()}${c.toUpperCase()}]`).replace(/\./g, "\\.");
+const DOMAIN = `(?<![A-Za-z0-9.-])(?!(?:${OFFICIAL_DOMAINS.map(hostLit).join("|")})(?![A-Za-z0-9-]))(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}`;
 
 const banned = [
   "\\p{N}",            // digits and numerals in any script: 0-9, Arabic-Indic, fullwidth, fractions, circled, roman
   "%",
+  DOMAIN,
   ...NUMBER_WORDS.map(word),
   ...DATES.map(word),
   ...URGENCY.map(word),
   ...PHRASES.map(phrase),
 ];
 
-// Prose: no digits, percent sign, number words, dates or urgency. Matched with "u" by prop.text.
+// Prose: no digits, percent sign, number words, dates, urgency, or unofficial domains. Matched with "u" by prop.text.
 export const PROSE_PATTERN = `^(?!.*(?:${banned.join("|")}))[^\\r\\n]*$`;
 
 export const prose = (label, maxLength, guidance) =>
@@ -46,7 +53,7 @@ export const prose = (label, maxLength, guidance) =>
     required: true,
     maxLength,
     pattern: PROSE_PATTERN,
-    guidance: `${guidance} No digits, percent sign, number words, dates, weekdays, months, or urgency wording. State facts only through the verified fact list.`,
+    guidance: `${guidance} No digits, percent sign, number words, dates, weekdays, months, urgency wording, or a domain that is not official. State facts only through the verified fact list.`,
   });
 
 export const factList = prop.list(prop.choice(FACT_NAMES, { label: "Fact" }), {
@@ -55,11 +62,20 @@ export const factList = prop.list(prop.choice(FACT_NAMES, { label: "Fact" }), {
   guidance: "Pick from the verified fact names only. Numbers, addresses and dates come from these, never typed.",
 });
 
-export const OFFICIAL_DOMAINS = ["portal.polygon.technology", "proven-rust.vercel.app"];
-
 // Readable refusals: the same rules as PROSE_PATTERN, each with a name, to say what was found.
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const wordAlt = (words) => new RegExp(`\\b(?:${words.map(esc).join("|")})\\b`, "iu");
+const DOMAIN_RE = /(?<![A-Za-z0-9.-])(?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,}/giu;
+
+export function unofficialDomain(text) {
+  DOMAIN_RE.lastIndex = 0;
+  for (const m of text.matchAll(DOMAIN_RE)) {
+    const host = m[0].toLowerCase();
+    if (!OFFICIAL_DOMAINS.some((d) => host === d || host.endsWith("." + d))) return m[0];
+  }
+  return null;
+}
+
 const PROSE_RULES = [
   ["digit or numeral", /\p{N}/u],
   ["percent sign", /%/],
@@ -71,6 +87,8 @@ const PROSE_RULES = [
 
 // The first banned thing in a prose value, named, or null when the value is clean.
 export function explainProse(text) {
+  const domain = unofficialDomain(text);
+  if (domain) return { kind: "unofficial domain", found: domain };
   for (const [kind, re] of PROSE_RULES) {
     const m = text.match(re);
     if (m) return { kind, found: m[0] };
@@ -91,7 +109,7 @@ export function readableCheck(t, values) {
     return {
       ...d,
       message: `${field}: refused, it contains ${why.kind} "${why.found}".`,
-      fix: `Remove "${why.found}". Numbers and dates come from the verified facts list. Urgency wording is not allowed.`,
+      fix: `Remove "${why.found}". Numbers, dates and links come from the verified facts. Urgency wording is not allowed.`,
     };
   });
   return { ...r, diagnostics };

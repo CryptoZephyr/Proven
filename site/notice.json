@@ -1,8 +1,8 @@
 {
-  "id": "97a3e8f7",
+  "id": "b3834180",
   "address": "0xf893Eae35cAb34e819dCe19f8AfC82ede3c417Bd",
-  "message": "Proven sample notice\nSigned with a sample key, not Polygon's key.\nblock: 26516497\ncontract: 0x29e7DF7b6A1B2b07b731457f499E1696c60E2C4e\noldToken: MATIC 0x7D1AfA7B718fb893dB30A3aBc0Cfc608AaCfeBB0\nnewToken: POL 0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6\nratio: 1 MATIC = 1 POL\nmigratedTotal: 9,638,122,032 MATIC held by the contract, as of block 26516497",
-  "signature": "0x016216925fe07aca1c0eed8737fe8eef626aec88c5eba912a9943230974fa6ea59d8251eac90e18abd6a76115c363a1d641200a2acf3af2cc5195289d324b41b1c",
+  "message": "Proven sample notice\nSigned with a sample key, not Polygon's key.\nsubject: Your MATIC can move to POL\nheadline: Migrate your MATIC to POL\nbody: Holders can migrate MATIC to POL through the migration contract. Anyone can migrate at any time they choose.\nofficialPage: https://portal.polygon.technology/pol-upgrade\nblock: 26516497\ncontract: 0x29e7DF7b6A1B2b07b731457f499E1696c60E2C4e\noldToken: MATIC 0x7D1AfA7B718fb893dB30A3aBc0Cfc608AaCfeBB0\nnewToken: POL 0x455e53CBB86018Ac2B8092FdCd39d8444aFFC3F6\nratio: 1 MATIC = 1 POL\nmigratedTotal: 9,638,122,032 MATIC held by the contract, as of block 26516497",
+  "signature": "0x66d819acfd0e13dc223868d13a98e53e490dc0b31584dedb2c99ef1d35c2ef6112cb87077c6152b0edda2b789ea2f07b1dabc36b89153cedd62227572d8d7cfd1c",
   "verifyUrl": "https://proven-rust.vercel.app/verify.html",
   "label": "Sample signing key. Not Polygon's key."
 }

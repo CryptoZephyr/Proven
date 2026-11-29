@@ -3,7 +3,7 @@ import { Page, Heading, Section, Text, Column, Row, Divider, Link } from "@hyper
 import { template } from "@hyper-elements/react/template";
 import { FACTS, factList, prose, OFFICIAL_DOMAINS } from "./migration.mjs";
 import { proven, color } from "../brand/theme.mjs";
-import { factBlock, sampleBand, label, ISSUER, SEAL, NOTICE_LINE, VERIFY_URL } from "./migration-shared.mjs";
+import { factBlock, sampleBand, label, ISSUER, SEAL, NOTICE_LINE, VERIFY_URL, signedStamp } from "./migration-shared.mjs";
 
 export const migrationPage = template({
   id: "proven.MigrationPage",
@@ -49,7 +49,8 @@ export const migrationPage = template({
         h(Divider, { style: { borderTop: `1px solid ${color.rule}` } }),
         label(`Facts verified with Proven \u00b7 ${SEAL} \u00b7 a snapshot, not re-read live`),
         label(NOTICE_LINE),
-        h(Text, { style: { fontSize: 14 } }, h(Link, { href: VERIFY_URL, style: { color: color.sealDeep } }, "Verify this notice"))),
+        h(Text, { style: { fontSize: 14 } }, h(Link, { href: VERIFY_URL, style: { color: color.sealDeep } }, "Verify this notice")),
+        signedStamp(13)),
     );
   },
 });

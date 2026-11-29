@@ -5,7 +5,7 @@ import { createElement as h } from "react";
 import { render } from "@hyper-elements/react";
 import { recoverMessageAddress } from "viem";
 import notice from "../brand/notice.json" with { type: "json" };
-import { canonicalMessage, noticeId } from "../templates/notice.mjs";
+import { canonicalMessage, noticeId, parseSignedCopy, changedFields, signedCopy } from "../templates/notice.mjs";
 import { migrationEmail } from "../templates/migration-email.mjs";
 import { migrationPage } from "../templates/migration-page.mjs";
 import { migrationPdf } from "../templates/migration-pdf.mjs";
@@ -18,10 +18,19 @@ function forgeContract(message) {
 }
 
 test("committed signature recovers the published sample address", async () => {
-  assert.equal(notice.message, canonicalMessage());
+  const words = migrationEmail.example;
+  assert.equal(notice.message, canonicalMessage(undefined, words));
+  assert.match(notice.message, /officialPage: https:\/\/portal\.polygon\.technology\/pol-upgrade/);
+  assert.match(notice.message, new RegExp(`body: ${words.body.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
   assert.equal(notice.id, noticeId(notice.message));
   const recovered = await recoverMessageAddress({ message: notice.message, signature: notice.signature });
   assert.equal(recovered, notice.address);
+});
+
+test("a changed official page or sentence is not the signed notice", async () => {
+  const swapped = notice.message.replace("officialPage: https://portal.polygon.technology", "officialPage: https://portal-polygon.technology");
+  const recovered = await recoverMessageAddress({ message: swapped, signature: notice.signature });
+  assert.notEqual(recovered.toLowerCase(), notice.address.toLowerCase());
 });
 
 test("a one-character change to the contract is not the signed notice", async () => {
@@ -52,12 +61,19 @@ test("pdf and card examples still pass check and name the notice", () => {
   assert.match(card, /verify\.html/);
 });
 
-test("verify page checks the committed notice and has a forged-copy path", () => {
+test("verify page checks a pasted copy, not only its own file", () => {
   const page = readFileSync(new URL("../site/verify.html", import.meta.url), "utf8");
-  assert.match(page, /notice\.json/);
-  assert.match(page, /recoverMessageAddress/);
-  assert.match(page, /Show a forged copy/);
-  assert.match(page, /matic/);
-  const siteCopy = readFileSync(new URL("../site/notice.json", import.meta.url), "utf8");
-  assert.equal(siteCopy, readFileSync(new URL("../brand/notice.json", import.meta.url), "utf8"));
+  assert.match(page, /<textarea id="paste"/);
+  assert.match(page, /parseSignedCopy/);
+  assert.match(page, /recoverMessageAddress\(\{ message, signature \}\)/);
+  const copy = signedCopy(notice.message, notice.signature);
+  const parsed = parseSignedCopy(copy);
+  assert.equal(parsed.signature, notice.signature);
+  assert.equal(parsed.message, notice.message);
+  const forged = forgeContract(notice.message);
+  assert.deepEqual(changedFields(forged, notice.message), ["contract"]);
+  assert.equal(
+    readFileSync(new URL("../site/notice.json", import.meta.url), "utf8"),
+    readFileSync(new URL("../brand/notice.json", import.meta.url), "utf8"),
+  );
 });

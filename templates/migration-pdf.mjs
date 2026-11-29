@@ -3,7 +3,7 @@ import { Document, Heading, Text, Column, Row, PageHeader, PageFooter, PageNumbe
 import { template } from "@hyper-elements/react/template";
 import { factList, prose, OFFICIAL_DOMAINS } from "./migration.mjs";
 import { proven, color, font, fontFiles } from "../brand/theme.mjs";
-import { factRows, sampleBand, label, ISSUER, SEAL, NOTICE_ID, VERIFY_URL } from "./migration-shared.mjs";
+import { factRows, sampleBand, label, ISSUER, SEAL, NOTICE_ID, VERIFY_URL, signedStamp } from "./migration-shared.mjs";
 
 export const migrationPdf = template({
   id: "proven.MigrationRecord",
@@ -46,6 +46,7 @@ export const migrationPdf = template({
         h(Text, { style: { fontSize: 11, color: color.graphite } }, v.body),
         sampleBand({ padding: [8, 12] }, 10),
         h(Text, { style: { fontFamily: font.mono, fontSize: 9, color: color.ink } }, `Notice ${NOTICE_ID}  ${VERIFY_URL}`),
+        signedStamp(8),
         h(Column, { style: { gap: 0, border: { left: { width: 2, style: "solid", color: color.seal } }, padding: [0, 0, 0, 16] } }, ...rows)),
     );
   },

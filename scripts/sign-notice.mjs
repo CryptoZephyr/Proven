@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile, chmod } from "node:fs/promises";
 import { dirname } from "node:path";
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { canonicalMessage, noticeId, VERIFY_URL } from "../templates/notice.mjs";
+import { migrationEmail } from "../templates/migration-email.mjs";
 
 const keyPath = process.env.PROVEN_SIGNING_KEY ?? "/opt/data/proven-demo-signing-key";
 
@@ -23,7 +24,11 @@ async function loadOrCreateKey() {
 
 const privateKey = await loadOrCreateKey();
 const account = privateKeyToAccount(privateKey);
-const message = canonicalMessage();
+const message = canonicalMessage(undefined, {
+  subject: migrationEmail.example.subject,
+  headline: migrationEmail.example.headline,
+  body: migrationEmail.example.body,
+});
 const signature = await account.signMessage({ message });
 const notice = {
   id: noticeId(message),

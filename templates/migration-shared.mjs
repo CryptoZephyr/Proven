@@ -7,6 +7,7 @@ import notice from "../brand/notice.json" with { type: "json" };
 export const NOTICE_ID = notice.id;
 export const VERIFY_URL = notice.verifyUrl;
 export const NOTICE_LINE = `Notice ${NOTICE_ID}. Sample signature, not Polygon's.`;
+export const SIGNED_COPY = `${notice.message}\nSignature: ${notice.signature}`;
 
 const labels = {
   ratio: "Ratio",
@@ -73,3 +74,9 @@ export function factRows(names, { size = 16, mono } = {}) {
 export const factBlock = (names, opts) =>
   h(Column, { style: { gap: 18, padding: [4, 0, 4, 20], border: { left: { width: 2, style: "solid", color: color.seal } } } },
     label("Verified facts · read from the chain, not typed"), ...factRows(names, opts));
+
+export const signedStamp = (size = 12) =>
+  h(Column, { style: { gap: 2 } },
+    label("Signed copy. Paste this on the verify page.", { fontSize: size, mobile: undefined }),
+    ...SIGNED_COPY.split("\n").map((line, i) =>
+      h(Text, { key: i, style: { fontFamily: font.mono, fontSize: size - 1, lineHeight: 1.35, mobile: undefined } }, line)));

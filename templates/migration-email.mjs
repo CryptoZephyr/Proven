@@ -3,7 +3,7 @@ import { Email, Heading, Section, Text, Column, Button, Divider, Link } from "@h
 import { template } from "@hyper-elements/react/template";
 import { factList, prose, OFFICIAL_DOMAINS, prop } from "./migration.mjs";
 import { proven, color } from "../brand/theme.mjs";
-import { factBlock, sampleBand, label, ISSUER, SEAL, NOTICE_LINE, VERIFY_URL } from "./migration-shared.mjs";
+import { factBlock, sampleBand, label, ISSUER, SEAL, NOTICE_LINE, VERIFY_URL, signedStamp } from "./migration-shared.mjs";
 
 export const migrationEmail = template({
   id: "proven.MigrationEmail",
@@ -51,7 +51,8 @@ export const migrationEmail = template({
         h(Divider, { style: { borderTop: `1px solid ${color.rule}` } }),
         label(`Facts verified with Proven \u00b7 ${SEAL}`),
         label(NOTICE_LINE),
-        h(Text, { style: { fontSize: 13 } }, h(Link, { href: VERIFY_URL, style: { color: color.sealDeep } }, "Verify this notice"))),
+        h(Text, { style: { fontSize: 13 } }, h(Link, { href: VERIFY_URL, style: { color: color.sealDeep } }, "Verify this notice")),
+        signedStamp(12)),
     );
   },
 });

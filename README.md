@@ -56,7 +56,7 @@ Tested on Node.js 26.12.1.
 ```bash
 npm install
 npm run facts         # re-read the facts from Ethereum and compare with the snapshot
-npm test              # 50 tests: every Gate A case, the outputs, readable refusals, address warnings, the sample signature
+npm test              # 54 tests: every Gate A case, the outputs, readable refusals, address warnings, the sample signature, unofficial domains in prose
 npm run demo          # scripted demo: brief, refused draft, fixed draft, render -> out/demo/migration-email.html (drafts are hand-written, not from a model)
 npm run previews      # the demo email as Outlook, Gmail and Apple Mail draw it -> out/clients/
 npx hyper-elements check designs/migration-email.mjs designs/migration-page.mjs designs/migration-pdf.mjs designs/migration-card.mjs
@@ -84,7 +84,9 @@ Pinned versions: `@hyper-elements/react` 0.5.2, `@hyper-elements/cli` 0.3.3, `@h
 ## Limits
 
 - The sample is Polygon's past migration. It is labelled as a sample everywhere.
-- The signature is from a sample key, not Polygon's. The private key is not in the repo. Only the public address is, in `brand/notice.json`.
+- The signature covers the sample notice words, the official page and the facts. It is from a sample key, not Polygon's. The private key is not in the repo. Only the public address is, in `brand/notice.json`.
+- Paste the signed copy from the email, page or PDF into the verify page. The share card carries the notice id, not the full signed text.
+- A false sentence with no number, date, urgency or unofficial domain can still pass. "A bonus airdrop has been applied to your account" is one.
 - The verify page re-reads the token addresses from Ethereum. The ratio and the migrated total stay the snapshot.
 - The facts are a snapshot. A notice for a live migration needs its own snapshot and facts file.
 - English only. Number words are checked in English only.

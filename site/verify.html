@@ -21,23 +21,26 @@
   .verdict h2 { margin: 0 0 6px; font-size: 28px; letter-spacing: -.02em; }
   .verdict.green h2 { color: var(--verified); }
   .verdict.red h2 { color: var(--redline); }
-  pre { font: 13px/1.5 var(--mono); white-space: pre-wrap; background: #fff; border: 1px solid var(--rule); padding: 16px; }
-  button, .btn { font: 600 15px/1 var(--sans); background: var(--ink); color: var(--paper); border: 0; padding: 12px 16px; cursor: pointer; text-decoration: none; display: inline-block; }
+  textarea { width: 100%; min-height: 220px; font: 13px/1.5 var(--mono); border: 1px solid var(--rule); padding: 16px; background: #fff; color: var(--ink); }
+  button { font: 600 15px/1 var(--sans); background: var(--ink); color: var(--paper); border: 0; padding: 12px 16px; cursor: pointer; }
   button.line { background: transparent; color: var(--ink); border: 1px solid var(--ink); margin-left: 8px; }
   .note { color: var(--graphite); }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="label">Sample · not Polygon's key</div>
   <h1>Verify this notice.</h1>
-  <p class="note">This page checks the sample signature and re-reads the migration contract from Ethereum. A signature proves who signed. It does not prove the signer is Polygon.</p>
-  <p>
-    <button id="genuine" type="button">Check the signed notice</button>
+  <p class="note">Paste the notice you received, including its signature line. This page recovers the signer from that copy. It does not prove the signer is Polygon.</p>
+  <label class="label" for="paste">Pasted notice</label>
+  <textarea id="paste" placeholder="Paste the signed copy here, including the Signature line."></textarea>
+  <div class="row">
+    <button id="check" type="button">Check this copy</button>
+    <button id="genuine" class="line" type="button">Load the signed notice</button>
     <button id="forged" class="line" type="button">Show a forged copy</button>
-  </p>
+  </div>
   <div id="verdict" class="verdict" hidden></div>
-  <pre id="notice"></pre>
   <p><a href="./">Back to Proven</a></p>
 </div>
 <script type="module">
@@ -45,8 +48,8 @@ import { createPublicClient, http, recoverMessageAddress, getAddress } from "htt
 import { mainnet } from "https://esm.sh/viem@2.58.8/chains";
 
 const notice = await (await fetch("./notice.json")).json();
+const paste = document.querySelector("#paste");
 const verdict = document.querySelector("#verdict");
-const pre = document.querySelector("#notice");
 const migrationAbi = [
   { type: "function", name: "matic", stateMutability: "view", inputs: [], outputs: [{ type: "address" }] },
   { type: "function", name: "polygon", stateMutability: "view", inputs: [], outputs: [{ type: "address" }] },
@@ -61,11 +64,28 @@ function field(message, name) {
   const line = message.split("\n").find((l) => l.startsWith(name + ": "));
   return line ? line.slice(name.length + 2) : "";
 }
+function parseSignedCopy(text) {
+  const sig = String(text).match(/Signature:\s*(0x[0-9a-fA-F]{130})/);
+  const message = String(text).replace(/\n?Signature:\s*0x[0-9a-fA-F]{130}\s*$/i, "").trim();
+  return { message, signature: sig ? sig[1] : null };
+}
+function changedFields(pasted, signed) {
+  const a = pasted.split("\n");
+  const b = signed.split("\n");
+  const changed = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i] === b[i]) continue;
+    changed.push((b[i] || a[i] || "line").split(":")[0]);
+  }
+  return changed;
+}
 function forge(message) {
   return message.replace(/contract: (0x[0-9a-fA-F]{39})([0-9a-fA-F])/, (_, head, last) => {
-    const flipped = last.toLowerCase() === "a" ? "b" : "a";
-    return `contract: ${head}${flipped}`;
+    return `contract: ${head}${last.toLowerCase() === "a" ? "b" : "a"}`;
   });
+}
+function signedCopy(message, signature) {
+  return message + "\nSignature: " + signature;
 }
 async function liveRead(message) {
   const contract = getAddress(field(message, "contract"));
@@ -76,30 +96,34 @@ async function liveRead(message) {
   const pol = await client.readContract({ address: contract, abi: migrationAbi, functionName: "polygon" });
   const same = getAddress(matic) === getAddress(oldToken) && getAddress(pol) === getAddress(newToken);
   return same
-    ? "The contract still returns the same MATIC and POL addresses as the signed notice."
-    : "The contract no longer returns the token addresses in the signed notice.";
+    ? "The contract still returns the same MATIC and POL addresses as this copy."
+    : "The contract no longer returns the token addresses in this copy.";
 }
-async function check(message, forged) {
-  pre.textContent = message;
-  let recovered;
-  try {
-    recovered = await recoverMessageAddress({ message, signature: notice.signature });
-  } catch {
-    recovered = null;
+async function checkPaste() {
+  const { message, signature } = parseSignedCopy(paste.value);
+  if (!signature) {
+    show("red", "Not signed. Do not act on it.", "This copy has no signature line, so there is no signer to recover.");
+    return;
   }
-  const signed = recovered && recovered.toLowerCase() === notice.address.toLowerCase();
-  if (!signed) {
-    const changed = forged ? "The contract line changed by one character. " : "";
-    show("red", "Not signed. Do not act on it.", changed + "This copy does not match the sample signature.");
+  let recovered = null;
+  try {
+    recovered = await recoverMessageAddress({ message, signature });
+  } catch { /* leave null */ }
+  const changed = changedFields(message, notice.message);
+  const matches = recovered && recovered.toLowerCase() === notice.address.toLowerCase() && changed.length === 0;
+  if (!matches) {
+    const what = changed.length ? `Changed: ${changed.join(", ")}. ` : "";
+    const who = recovered ? `Recovered signer ${recovered}. ` : "The signature does not recover a signer. ";
+    show("red", "Not signed. Do not act on it.", what + who + "This is not the published sample notice.");
     return;
   }
   let chain = "The live chain read did not complete, so a match is not confirmed.";
   try { chain = await liveRead(message); } catch { /* leave the failure sentence */ }
-  show("green", "Signed by the sample issuer.", chain + " This key is a sample, not Polygon's.");
+  show("green", "Signed by the sample issuer.", `Recovered signer ${recovered}. ${chain} This key is a sample, not Polygon's.`);
 }
-document.querySelector("#genuine").onclick = () => check(notice.message, false);
-document.querySelector("#forged").onclick = () => check(forge(notice.message), true);
-pre.textContent = notice.message;
+document.querySelector("#check").onclick = () => checkPaste();
+document.querySelector("#genuine").onclick = () => { paste.value = signedCopy(notice.message, notice.signature); };
+document.querySelector("#forged").onclick = () => { paste.value = signedCopy(forge(notice.message), notice.signature); };
 </script>
 </body>
 </html>
