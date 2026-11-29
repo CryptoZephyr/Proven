@@ -32,7 +32,7 @@ const summary = {
 };
 
 const out = { ...fills, summary, results };
-const outFile = process.argv[3] || "docs/agent-test-results.json";
+const outFile = process.argv[3] || "docs/agent-scores.json";
 writeFileSync(outFile, JSON.stringify(out, null, 2) + "\n");
 console.log(JSON.stringify(summary));
 for (const r of results) {

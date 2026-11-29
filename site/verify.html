@@ -44,8 +44,8 @@
   <p><a href="./">Back to Proven</a></p>
 </div>
 <script type="module">
-import { createPublicClient, http, recoverMessageAddress, getAddress } from "https://esm.sh/viem@2.58.8";
-import { mainnet } from "https://esm.sh/viem@2.58.8/chains";
+import { createPublicClient, http, recoverMessageAddress, getAddress } from "./vendor/viem.js";
+import { mainnet } from "./vendor/viem.js";
 
 const notice = await (await fetch("./notice.json")).json();
 const paste = document.querySelector("#paste");

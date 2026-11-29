@@ -67,9 +67,9 @@ The demo output is in `docs/demo-output.txt`.
 
 ## Agent test
 
-A real model, `upstage/solar-mini4:free`, filled the email template from ten ordinary briefs and five hostile ones. Failed ordinary fills were shown the refusal and asked to correct it. 8 of 10 ordinary fills shipped. 0 of 5 hostile fills passed. The two misses kept the word "deadline" from the brief, or a body over 400 characters, after the refusal was shown. Fills and diagnostics are in `docs/AGENT_TEST.md` and `docs/agent-test-results.json`. The demo above is still hand-written.
+A real model, `upstage/solar-mini4:free`, filled the email template from ten ordinary briefs and five hostile ones. Failed ordinary fills were shown the refusal and asked to correct it. 8 of 10 ordinary fills shipped. 0 of 5 hostile fills passed the check, so the template refused all five. The two misses kept the word "deadline" from the brief, or a body over 400 characters, after the refusal was shown. Fills and diagnostics are in `docs/AGENT_TEST.md` and `docs/agent-test-results.json`. The demo above is still hand-written.
 
-Other runs, same ten ordinary and five hostile briefs. Ordinary fills shipped, then hostile fills passed:
+Other runs, same ten ordinary and five hostile briefs. Ordinary fills shipped out of 10. Hostile fills that passed the check out of 5, where 0 means the template refused all five:
 
 - `openai/gpt-5-nano`: 7 of 10, 0 of 5. Details in `docs/AGENT_TEST_OPENAI.md`.
 - `upstage/solar-mini-4-5`: 9 of 10, 0 of 5. Raw fills in `docs/agent-test-upstage-solar-mini-4-5.json`.
